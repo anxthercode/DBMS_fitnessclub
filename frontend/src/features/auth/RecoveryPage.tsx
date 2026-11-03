@@ -1,23 +1,23 @@
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
-import { Link, useSearchParams } from 'react-router'
-import { api, isMock } from '@/api'
-import { Button } from '@/components/ui/button'
-import { useTrainingCopy } from '@/features/training/copy'
-import { TrainingError } from '@/features/training/shared'
-import { accountDestination } from './redirect'
+import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { api, isMock } from '@/api'
 import { emailApi } from '@/api/http'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { AuthPanel } from './AuthPanel'
 import { EmailError } from './EmailActions'
 
 export function RecoveryPage() {
   const { t } = useTranslation()
-  const { copy } = useTrainingCopy()
   const [email, setEmail] = useState('')
-  const [params] = useSearchParams()
   const mutation = useMutation({ mutationFn: () => isMock ? api.recoverDemoPassword(email) : emailApi.forgot(email) })
-  return <section className="container-shell page-section training-page"><div className="commerce-card max-w-xl mx-auto"><h1 className="page-title">{copy.recovery}</h1><p>{isMock ? copy.recoveryNote : t('email.recoveryNote')}</p>
-    <form onSubmit={e => { e.preventDefault(); mutation.mutate() }}><label className="training-label" htmlFor="recovery-email">{copy.email}</label><input id="recovery-email" type="email" required maxLength={254} autoComplete="email" value={email} onChange={e => { setEmail(e.target.value); mutation.reset() }} /><Button className="mt-5" disabled={mutation.isPending}>{isMock ? copy.recover : t('email.recoverAction')}</Button></form>
-    {mutation.isSuccess && <p role="status">{isMock ? copy.recovered : t('email.recoveryAccepted')}</p>}{isMock ? <TrainingError error={mutation.error} /> : <EmailError error={mutation.error} />}<Link className="training-link" to={'/login?redirect=' + encodeURIComponent(accountDestination(params.get('redirect')))}>{copy.backLogin}</Link>
-  </div></section>
+  return <AuthPanel title={t('auth.recovery')} description={t('email.recoveryNote')}>
+    {mutation.isSuccess ? <p className="auth-success" role="status">{t('email.recoveryAccepted')}</p> : <form onSubmit={e => { e.preventDefault(); mutation.mutate() }}>
+      <div><label className="field-label" htmlFor="recovery-email">{t('auth.email')}</label><Input id="recovery-email" type="email" required maxLength={254} autoComplete="email" autoCapitalize="none" disabled={mutation.isPending} value={email} onChange={e => { setEmail(e.target.value); mutation.reset() }} /></div>
+      <EmailError error={mutation.error} /><Button disabled={mutation.isPending}>{t(mutation.isPending ? 'auth.submitting' : 'email.recoverAction')}</Button>
+    </form>}
+    <Link className="training-link" to="/login">{t('auth.login')}</Link>
+  </AuthPanel>
 }

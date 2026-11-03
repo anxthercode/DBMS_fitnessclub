@@ -14,7 +14,7 @@ export function StaffShell({ title, section, groups, children }: { title: string
     <div className="staff-shell">
       <aside className="staff-sidebar"><nav aria-label={w('Разделы кабинета', 'Workspace sections')}>{groups.map(group => <div className="staff-nav-group" key={group.label}><p>{group.label}</p>{group.items.map(([key, label]) => <button key={key} aria-current={section === key ? 'page' : undefined} onClick={() => select(key)}>{label}<span aria-hidden="true">↗</span></button>)}</div>)}</nav></aside>
       <label className="staff-mobile-nav">{w('Раздел кабинета', 'Workspace section')}<select value={section} onChange={e => select(e.target.value)}>{groups.map(group => <optgroup label={group.label} key={group.label}>{group.items.map(([key, label]) => <option key={key} value={key}>{label}</option>)}</optgroup>)}<optgroup label={w('Аккаунт', 'Account')}><option value="profile">{w('Профиль', 'Profile')}</option><option value="notifications">{w('Уведомления', 'Notifications')}</option></optgroup></select></label>
-      <div className="staff-content" key={section}><div className="staff-section-title">{active}</div>{children}</div>
+      <div className="staff-content" key={section}>{!['first-visits', 'bookings', 'reports', 'exchange', 'profile', 'notifications'].includes(section) && <h2 className="staff-section-title">{active}</h2>}{children}</div>
     </div>
   </section>
 }

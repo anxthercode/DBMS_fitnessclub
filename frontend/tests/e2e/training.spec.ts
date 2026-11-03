@@ -104,7 +104,7 @@ test('overview, expiry and sign-in return keep private data isolated', async ({ 
   await page.getByRole('button', { name: 'Имитировать завершение сессии' }).click()
   await expect(page.getByText('Сессия завершена. Войдите снова, чтобы продолжить.')).toBeVisible()
   await expect(page.getByRole('navigation', { name: 'Разделы кабинета' })).toHaveCount(0)
-  await expect(page.getByRole('link', { name: 'Забыли пароль?' })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Забыли пароль?' })).toBeVisible()
   await login(page)
   await expect(page.getByRole('heading', { name: 'Обзор кабинета', exact: true })).toBeVisible()
   await account(page, 'Мои тренировки')

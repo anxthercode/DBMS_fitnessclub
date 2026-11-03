@@ -1,0 +1,14 @@
+.auth-panel { width: 100%; max-width: 600px; margin-inline: auto; padding: 40px; border: 1px solid var(--border); background: var(--card); border-radius: 2px 14px 2px 2px; }
+.auth-panel .page-title { font-size: 32px; }
+.auth-description { margin: 16px 0 28px; font-size: 14px; line-height: 1.8; color: var(--muted-foreground); }
+.auth-panel-content { margin-top: 28px; }
+.auth-panel-content > form { display: grid; gap: 20px; }
+.auth-panel-content .ui-button { min-height: 48px; }
+.auth-panel-content > .training-link { display: flex; align-items: center; min-height: 44px; margin-top: 16px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.auth-panel [role=alert] { color: var(--destructive); font-size: 14px; line-height: 1.7; }
+.auth-success { padding: 20px; border-left: 2px solid var(--primary); background: var(--background); font-size: 15px; line-height: 1.8; }
+.email-notice { padding: 20px 24px; border: 1px solid var(--border); border-left: 2px solid var(--primary); background: var(--card); margin-block: 24px; }
+.email-notice p { font-size: 14px; line-height: 1.8; }
+.email-notice .ui-button { margin-top: 16px; }
+.email-notice [role=status], .email-notice [role=alert] { margin-top: 12px; }
+.auth-forgot { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }

@@ -4,7 +4,7 @@
 
 ## Implemented and planned
 
-Migrations through `0006_trainer_portraits` implement **30 application tables**, excluding `alembic_version`. Email delivery/verification/recovery is disabled for this release; existing unused token tables remain. No SMTP setup is needed.
+Migrations through `0006_trainer_portraits` implement **30 application tables**, excluding `alembic_version`. Email delivery/verification/recovery was restored on 30 October using existing token tables; SMTP configuration is required for delivery. Verification does not gate purchases/bookings. No schema migration is needed for this update.
 
 The seven additions to the original implemented 23-table slice are `trainer_profiles`, `training_offers`, `training_credits`, `training_slots`, `bookings`, `guest_visit_requests` and `guest_visit_zones`. No `training_packages` table is used. The original 18-table baseline below is historical.
 

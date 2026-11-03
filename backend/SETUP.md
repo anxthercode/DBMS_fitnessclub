@@ -32,7 +32,7 @@ For an already provisioned database, configure `.env` from `.env.example` instea
 | `CORS_ORIGINS` | JSON list of exact frontend origins, default localhost/127.0.0.1 port 5173 |
 | `DB_POOL_MIN_SIZE` / `DB_POOL_MAX_SIZE` | Shared asyncpg pool bounds, defaults 1 / 5 |
 | `DB_COMMAND_TIMEOUT` | Query timeout in seconds, default 10 |
-| `FRONTEND_URL` | Reserved for deferred email links, default `http://127.0.0.1:5173` |
+| `FRONTEND_URL` | Trusted email-link origin (HTTPS outside localhost), default `http://127.0.0.1:5173` |
 | `COOKIE_SECURE` / `SESSION_HOURS` | Local HTTP: false / 168; HTTPS deployment requires secure cookies |
 
 `/api/v1/health/live` checks the API process; `/api/v1/health/ready` checks catalogue availability. `/docs` lists auth, catalogue, cart, order, payment, access and notification endpoints. `/api/v1/auth/session` returns the signed-in user or 401.
@@ -41,7 +41,7 @@ In pgAdmin, connect to localhost:5432 and inspect **Databases → northside → 
 
 ## Accounts and future availability
 
-Registration, login and purchases work without email verification. Email delivery and password recovery are deferred; no Gmail or SMTP configuration is required. Legacy token tables remain for history.
+Registration, login and purchases work without email verification. Confirmation/resend and password recovery use SMTP and the existing token tables. An SMTP outage does not roll back a new account; the user can request another confirmation later.
 
 On the local `northside` database, prepare one administrator, the three seeded trainers and the next two weeks of availability:
 
@@ -49,7 +49,7 @@ On the local `northside` database, prepare one administrator, the three seeded t
 .\.venv\Scripts\python.exe -m app.prepare_local
 ```
 
-Credentials are stored only in ignored `.local/staff-access.md` and `.local/staff-credentials.json`. Open the Markdown file locally; never commit or share it. The command activates only untouched seeded trainer identities, refuses unrelated account collisions, preserves changed passwords and never reopens cancelled slots. Repeating it adds only missing future times. It does not create purchases or bookings.
+Credentials are stored only in ignored `.local/staff-access.md` and `.local/staff-credentials.json`. Open the Markdown file locally; never commit or share it. The command activates only untouched seeded trainer identities, refuses unrelated account collisions, preserves changed passwords and never reopens cancelled slots. Local renamed staff identities can be mapped in ignored `.local/staff-identities.json` using `ADMIN` and trainer portrait keys. Repeating it adds only missing future times. It does not create purchases or bookings.
 
 For another database, create an administrator explicitly and enter the password at the prompt:
 
@@ -63,3 +63,26 @@ Sign in through `/login`. Administrators are redirected to `/admin`; trainers to
 ## Verification
 
 Run `python -m pytest -q` with the backend virtual environment. Integration tests migrate and reset only local `northside_test`, never `northside`. Browser HTTP tests use this same test database, so run them after pytest, not concurrently. Tests cover permissions, purchases, duplicate payments, access periods, bookings, concurrency, cancellations, first visits and pass redemption.
+
+## Gmail confirmation and password recovery
+
+1. Enable Google two-step verification and create an [app password](https://myaccount.google.com/apppasswords) named `NORTHSIDE` in the Gmail account that sends messages. Use the app password, not the ordinary Google password. See [Google instructions](https://support.google.com/accounts/answer/185833).
+2. Create ignored `backend/.local/smtp.env` (paths below assume the repository root):
+
+```dotenv
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURITY=starttls
+SMTP_USER=your-address@gmail.com
+SMTP_FROM=your-address@gmail.com
+SMTP_PASSWORD=
+```
+
+Paste the generated app password after `SMTP_PASSWORD=`, without spaces. Never send it in chat or commit this file. The settings loader reads `.env`, then `.local/smtp.env`; process environment variables take precedence. Gmail also supports port 465 with `SMTP_SECURITY=ssl`; see [Google SMTP documentation](https://developers.google.com/workspace/gmail/imap/imap-smtp).
+
+3. Stop the root launcher with Ctrl+C, then run `npm.cmd run dev` again. Environment-file changes require a restart. `FRONTEND_URL` must match the browser origin; locally use `http://127.0.0.1:5173`. Local links only work on the computer running the site.
+4. Register or choose **Send confirmation** in the account. Open the received link and confirm explicitly. **Forgot password?** on `/login` sends a one-hour recovery link. Confirmation links last 24 hours. Both are single-use; requesting a replacement invalidates older links. Successful password recovery revokes all sessions and sends a change notification.
+
+Recovery always returns the same response for known and unknown addresses. Mail is sent after that response; delivery failure is logged without secrets. A successful SMTP response proves provider acceptance, not inbox delivery. Automated tests intercept mail and never use real Gmail credentials.
+
+To start services separately for debugging, run `.\.venv\Scripts\python.exe -m uvicorn app.main:create_app --factory --reload` from `backend/`, and `npm.cmd run dev` from `frontend/`. Ordinary local use needs only the root command.

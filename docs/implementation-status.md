@@ -1,6 +1,20 @@
 # Implementation status
 
-## Current status — 28 October 2026
+## Current status — 30 October 2026
+
+- New UI work targets desktop/laptop only. Auth, recovery and confirmation share one panel, typography, spacing, 48px actions and compact footer. Removed duplicate staff section headings, aligned section typography and allowed long table values to wrap. Existing mobile rules remain, but new mobile acceptance is outside this milestone.
+- Registration sends optional confirmation; authenticated resend, public recovery, single-use confirmation/reset links and password-change notifications are active. Tokens are hashed, expire, reject replay/concurrent reuse, and password reset revokes all previous sessions. Unknown-account recovery returns the same response. SMTP failure preserves a newly created account.
+- Real Gmail settings and the app password are in ignored `backend/.local/smtp.env`. The sender was changed at the user's request. Live delivery is **not verified**: TCP connections to Gmail ports 587 and 465 timed out over both resolved IPv4 and IPv6 before authentication. The user explicitly chose to keep settings and retry later. No email delivery or app-password validity is claimed.
+- Updated the main client's login and all four staff identities using the user's approved Gmail aliases. The separate existing Gmail client and another client were preserved; no accounts, purchases, bookings or financial history were deleted. Local credentials and identity mappings remain ignored. `prepare_local` reruns preserve renamed staff without recreating old placeholder identities.
+- Root `npm.cmd run dev` starts FastAPI and Vite together; VS Code's default build task (`Ctrl+Shift+B`) invokes the same launcher. Verified startup, readiness, Ctrl+C shutdown of both owned servers and restart. PostgreSQL remains the installed Windows service.
+- Verification: **43 backend tests**, Ruff, **82 frontend unit tests**, TypeScript and production build passed. The desktop mock suite passed **47 scenarios** across the full run and affected-test rerun, with two intentional device-specific skips. The initial two failures were `/recover` at 320px; the desktop acceptance loop now checks the requested 1280/1440/1920px scope. All **11 HTTP/PostgreSQL browser tests** passed, including registration, confirmation, reset/replay/session revocation, mixed purchases, paid training, staff permissions, visits and report downloads. Mail tests intercept messages and do not send real Gmail mail.
+- Rechecked **43 live page/state views** against the main database at 1280/1440/1920px: no page JavaScript errors, document horizontal overflow or Axe WCAG A/AA violations. Public pages, all 15 admin sections, trainer/client sections, order/access details and a booking eligibility page are included. Updated screenshots/check results are in ignored `frontend/.local/desktop-review-2026-10-30/`; manually reviewed representative auth, timetable, trainer and admin views. Automated checks are not a claim of complete manual accessibility certification.
+- Setup, scope and both schema documents now describe the active email workflows, one-command startup and current 30-table schema. No schema migration or diagram changes. Historical 18-table documentation remains intact.
+- Remaining: real Gmail delivery after network access is available; existing native 200% zoom and empty/long exported-report visual acceptance; deployment preparation. Build retains dependency-comment warnings and a roughly 510 kB main chunk. No deployment performed.
+
+The dated sections below are historical snapshots; later entries supersede earlier status and pending items.
+
+## Presentation milestone — 28 October 2026
 
 - The public timetable now shows a week, one selected day and time buttons grouped by trainer. It supports zone/trainer filters, deep links, nearest available-day selection, occupied times and empty states. Booking eligibility still comes from the server.
 - Shared buttons have predominantly square corners, consistent 44–48px targets and restrained motion. Purchase panels use a small asymmetric corner; forms, account navigation and staff controls share the palette and spacing. Training purchases load their own styles, so direct navigation and reload render consistently.

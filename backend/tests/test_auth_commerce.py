@@ -23,7 +23,7 @@ async def register(client, letters, email="client@example.com", verify=True):
         },
     )
     assert response.status_code == 201, response.text
-    assert not letters
+    assert letters[-1]["purpose"] == "verify"
     return (await client.get("/api/v1/auth/session")).json()
 
 
@@ -118,11 +118,12 @@ async def test_password_hash_session_logout_and_signup_role_guard(client, connec
     assert client.cookies["northside_session"] != token
 
 
-async def test_email_endpoints_disabled(client, connection, letters):
+async def test_email_is_unverified_until_token_is_redeemed(client, connection, letters):
     await register(client, letters, verify=False)
-    for path in ("verify-email", "verification-email", "forgot-password", "reset-password"):
-        assert (await client.post("/api/v1/auth/" + path, json={})).status_code == 404
     assert await connection.fetchval("SELECT email_verified_at FROM users") is None
+    response = await client.post("/api/v1/auth/verify-email", json={"token": letters[-1]["token"]})
+    assert response.status_code == 204
+    assert await connection.fetchval("SELECT email_verified_at FROM users") is not None
 
 
 async def test_csrf_unverified_checkout_and_ownership(client, letters):

@@ -1,5 +1,6 @@
 import asyncio
 import hashlib
+import logging
 import secrets
 
 import asyncpg
@@ -13,6 +14,7 @@ from app.core.errors import DomainError
 hasher = PasswordHasher()
 _dummy_hash = hasher.hash(secrets.token_urlsafe(24))
 COOKIE = "northside_session"
+logger = logging.getLogger(__name__)
 
 
 def digest(token):
@@ -87,15 +89,37 @@ async def sign_in(request, response, data, register=False):
         await repo.audit(connection, user["id"], "login")
     set_cookie(response, request, token)
     response.delete_cookie("northside_guest", path="/")
-    return repo.public_user(locked)
+    result = repo.public_user(locked)
+    if register:
+        try:
+            await issue_email(request, locked, "verify")
+            result["email_delivery"] = "sent"
+        except DomainError as exc:
+            if exc.code != "mail_unavailable":
+                raise
+            # Account and session survive an SMTP outage; the client can resend.
+            result["email_delivery"] = "failed"
+    return result
 
 
 async def issue_email(request, user, purpose):
     token = secrets.token_urlsafe(32)
     async with request.app.state.pool.acquire() as connection, connection.transaction():
         user = await repo.lock_user(connection, user["id"])
+        if purpose == "verify" and user["email_verified_at"]:
+            return
         await repo.issue_token(connection, user["id"], digest(token), purpose)
     await mail.send(request.app.state.settings, user["email"], purpose, token, user["locale"])
+
+
+async def recover_email(request, email):
+    try:
+        user = await repo.by_email(request.app.state.pool, email)
+        if user and user["is_active"]:
+            await issue_email(request, user, "reset")
+    except (DomainError, asyncpg.PostgresError, OSError, TimeoutError):
+        # Never log the recipient, raw token, SMTP response or credentials.
+        logger.warning("Password recovery delivery failed")
 
 
 async def redeem(request, token, purpose, password=None):
@@ -106,7 +130,7 @@ async def redeem(request, token, purpose, password=None):
         user_id = await repo.token_owner(connection, hashed, purpose)
         if user_id is None:
             raise DomainError("invalid_token")
-        await repo.lock_user(connection, user_id)
+        user = await repo.lock_user(connection, user_id)
         if not await repo.consume_token(connection, hashed, purpose):
             raise DomainError("invalid_token")
         if purpose == "verify":
@@ -116,3 +140,10 @@ async def redeem(request, token, purpose, password=None):
         await repo.audit(
             connection, user_id, "email_verified" if purpose == "verify" else "password_reset"
         )
+    if purpose == "reset":
+        try:
+            await mail.send(
+                request.app.state.settings, user["email"], "password_changed", "", user["locale"]
+            )
+        except DomainError:
+            logger.warning("Password change notification delivery failed")

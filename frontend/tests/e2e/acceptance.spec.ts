@@ -26,7 +26,7 @@ for (const language of ['ru', 'en']) for (const theme of ['turquoise', 'orange']
       await page.setViewportSize({ width: testInfo.project.name === 'desktop' ? 1440 : 390, height: 900 })
       await navigate(page, route)
       await audit(page)
-      for (const width of [320, 390, 768, 1440]) {
+      for (const width of (testInfo.project.name === 'desktop' ? [1280, 1440, 1920] : [320, 390, 768])) {
         await page.setViewportSize({ width, height: 900 })
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), { message: route + ' at ' + width }).toBe(true)
       }
@@ -39,7 +39,7 @@ for (const language of ['ru', 'en']) for (const theme of ['turquoise', 'orange']
       await page.setViewportSize({ width: testInfo.project.name === 'desktop' ? 1440 : 390, height: 900 })
       await navigate(page, '/account' + section)
       await audit(page)
-      for (const width of [320, 390, 768, 1440]) {
+      for (const width of (testInfo.project.name === 'desktop' ? [1280, 1440, 1920] : [320, 390, 768])) {
         await page.setViewportSize({ width, height: 900 })
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), { message: section + ' at ' + width }).toBe(true)
       }

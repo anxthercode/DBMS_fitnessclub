@@ -21,9 +21,9 @@ from app.seed_trainers import seed_trainers
 ADMIN_EMAIL = "admin@northside.example"
 
 
-def account_templates():
+def account_templates(overrides=None):
     profiles = json.loads(Path(__file__).with_name("demo_trainers.json").read_text("utf-8"))
-    return [
+    accounts = [
         dict(
             email=ADMIN_EMAIL,
             first_name="Администратор",
@@ -32,14 +32,18 @@ def account_templates():
             portrait_key=None,
         )
     ] + [dict(p, role="TRAINER") for p in profiles]
+    for account in accounts:
+        key = account["portrait_key"] or "ADMIN"
+        account["email"] = (overrides or {}).get(key, account["email"])
+    return accounts
 
 
-async def prepare_staff(conn, credentials):
+async def prepare_staff(conn, credentials, overrides=None):
     """Call inside a transaction. Only untouched seed identities can be activated."""
     await conn.execute("SELECT pg_advisory_xact_lock($1)", 73410903)
     await seed_trainers(conn)
     trainers = []
-    for account in account_templates():
+    for account in account_templates(overrides):
         password = credentials[account["email"]]
         Login(email=account["email"], password=password)
         user = await conn.fetchrow(
@@ -131,18 +135,20 @@ async def main():
         raise SystemExit("This command only prepares the local northside database")
     folder = BACKEND_ROOT / ".local"
     folder.mkdir(exist_ok=True)
+    identities = folder / "staff-identities.json"
+    overrides = json.loads(identities.read_text("utf-8")) if identities.exists() else {}
     filename = folder / "staff-credentials.json"
     if filename.exists():
         credentials = json.loads(filename.read_text("utf-8"))
     else:
-        credentials = {a["email"]: secrets.token_urlsafe(24) for a in account_templates()}
+        credentials = {a["email"]: secrets.token_urlsafe(24) for a in account_templates(overrides)}
         # Persist before commit, so a process interruption cannot discard the passwords.
         with filename.open("x", encoding="utf-8") as output:
             json.dump(credentials, output, ensure_ascii=False, indent=2)
     conn = await asyncpg.connect(url, timeout=10)
     try:
         async with conn.transaction():
-            trainers = await prepare_staff(conn, credentials)
+            trainers = await prepare_staff(conn, credentials, overrides)
             count = await prepare_slots(conn, trainers)
     finally:
         await conn.close()
@@ -156,7 +162,8 @@ async def main():
         "| --- | --- | --- |",
     ]
     lines += [
-        f"| {a['role']} | {a['email']} | `{credentials[a['email']]}` |" for a in account_templates()
+        f"| {a['role']} | {a['email']} | `{credentials[a['email']]}` |"
+        for a in account_templates(overrides)
     ]
     (folder / "staff-access.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"Staff access prepared; {count} future slots added. See backend/.local/staff-access.md")

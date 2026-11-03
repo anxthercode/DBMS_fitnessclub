@@ -1,3 +1,4 @@
+import { EmailNotice } from '@/features/auth/EmailActions'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useOutletContext } from 'react-router'
 import { useForm } from 'react-hook-form'
@@ -75,10 +76,11 @@ export function ProfileForm({ user, embedded = false }: { user: User; embedded?:
         <Mail className="mt-1 hidden size-5 shrink-0 text-muted-foreground sm:block" />
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold">{t('profile.accountData')}</h2>
-          <p className="mt-2 break-all text-sm">{user.email}</p>
+          <p className="mt-2 break-all text-sm">{user.email}</p><p className="mt-2 text-sm">{t(user.email_verified_at ? 'profile.emailVerified' : 'profile.emailUnverified')}</p>
           <p className="mt-3 text-xs leading-6 text-muted-foreground">{t('profile.emailNote')}</p>
         </div>
       </div>
+      {embedded && <EmailNotice />}
     </section>
   )
 }

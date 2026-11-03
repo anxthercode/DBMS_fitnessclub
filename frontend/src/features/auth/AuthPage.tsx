@@ -1,3 +1,4 @@
+import { AuthPanel } from './AuthPanel'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -42,13 +43,14 @@ function LoginForm() {
   const mutation = useAuthMutation()
   const { register, handleSubmit, setValue, formState: { errors } } = useForm<LoginValues>({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } })
   return (
-    <form noValidate className="space-y-5" onSubmit={handleSubmit(values => mutation.mutate(values))}>
+    <form noValidate onSubmit={handleSubmit(values => mutation.mutate(values))}>
       <Field id="email" label={t('auth.email')} error={errors.email?.message}>
         <Input id="email" type="email" autoComplete="email" inputMode="email" required maxLength={254} autoCapitalize="none" spellCheck={false} aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-error' : undefined} {...register('email')} />
       </Field>
       <Field id="password" label={t('auth.password')} error={errors.password?.message}>
         <PasswordInput id="password" autoComplete="current-password" required maxLength={128} aria-invalid={!!errors.password} aria-describedby={errors.password ? 'password-error' : undefined} {...register('password')} />
       </Field>
+      <Link className="auth-forgot" to="/recover">{t('auth.forgotPassword')}</Link>
       <SubmitError error={mutation.error} />
       <Button type="submit" className="w-full" size="lg" variant="dark" disabled={mutation.isPending}>
         {mutation.isPending && <LoaderCircle className="animate-spin" />}{t(mutation.isPending ? 'auth.submitting' : 'auth.signIn')}<ArrowUpRight />
@@ -73,7 +75,7 @@ function RegisterForm() {
     defaultValues: { first_name: '', last_name: '', email: '', password: '', confirm_password: '' },
   })
   return (
-    <form noValidate className="space-y-5" onSubmit={handleSubmit(({ confirm_password: _confirmation, ...values }) => mutation.mutate({ ...values, locale: asLocale(i18n.language) }))}>
+    <form noValidate onSubmit={handleSubmit(({ confirm_password: _confirmation, ...values }) => mutation.mutate({ ...values, locale: asLocale(i18n.language) }))}>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="first-name" label={t('auth.firstName')} error={errors.first_name?.message}>
           <Input id="first-name" autoComplete="given-name" required maxLength={80} aria-invalid={!!errors.first_name} aria-describedby={errors.first_name ? 'first-name-error' : undefined} {...register('first_name')} />
@@ -132,12 +134,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   if (session.data?.role === 'CLIENT') return <Navigate to={destination} replace />
 
   return (
-    <section className="container-shell page-section auth-section">
-      <div className="mx-auto max-w-[600px] rounded-md border border-border bg-card">
-        <div className="px-5 py-7 sm:p-10">
-          <div className="mx-auto max-w-md">
-            <h1 className="page-title">{t('auth.' + mode)}</h1>
-            <p className="mt-3 mb-7 text-sm leading-6 text-muted-foreground">{t('auth.' + mode + 'Sub')}</p>
+    <AuthPanel title={t('auth.' + mode)} description={t('auth.' + mode + 'Sub')}>
             {(params.get('expired') === '1' || queryClient.getQueryData(['session-expired']) === true) && <p role="status" className="mb-5">{copy.expired}</p>}
             {selectedId && <SelectedPlan id={selectedId} />}
             {session.isPending ? <Loading /> : session.isError ? <QueryError retry={() => void session.refetch()} /> : session.data ? (
@@ -154,9 +151,6 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
                 <Link to={(isRegister ? '/login' : '/register') + suffix} className="font-semibold text-foreground underline underline-offset-4">{t(isRegister ? 'nav.login' : 'auth.create')}</Link>
               </p>
             </>}
-          </div>
-        </div>
-      </div>
-    </section>
+    </AuthPanel>
   )
 }

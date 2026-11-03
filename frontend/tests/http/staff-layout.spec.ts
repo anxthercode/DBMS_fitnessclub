@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 for (const language of ['ru', 'en']) {
-  test(`staff sections remain accessible and usable at desktop and 320px (${language})`, async ({ page }, testInfo) => {
+  test(`staff sections remain accessible and usable at desktop and laptop (${language})`, async ({ page }, testInfo) => {
     test.setTimeout(120_000)
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
@@ -22,13 +22,13 @@ for (const language of ['ru', 'en']) {
       await expect(page.locator('.staff-content [role=alert]')).toHaveCount(0)
       const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
       expect(result.violations.map(v => ({ rule: v.id, nodes: v.nodes.map(n => n.target) })), section).toEqual([])
-      await page.setViewportSize({ width: 320, height: 850 })
-      await expect(page.locator('.staff-mobile-nav select')).toHaveValue(section)
+      await page.setViewportSize({ width: 1280, height: 800 })
+      await expect(page.locator('.staff-sidebar')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), section).toBe(true)
     }
-    await page.locator('.staff-mobile-nav select').selectOption('exchange')
+    await page.locator('.staff-sidebar').getByRole('button', { name: language === 'ru' ? 'Обмен данными' : 'Data exchange', exact: false }).click()
     await expect(page).toHaveURL(/section=exchange/)
-    await page.screenshot({ path: testInfo.outputPath('staff-' + language + '-320.png'), fullPage: true })
+    await page.screenshot({ path: testInfo.outputPath('staff-' + language + '-desktop.png'), fullPage: true })
     expect(errors).toEqual([])
   })
 }

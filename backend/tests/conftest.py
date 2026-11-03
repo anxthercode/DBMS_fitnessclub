@@ -50,7 +50,7 @@ async def connection(database_url):
 
 
 @pytest.fixture
-async def client(database_url, connection):
+async def client(database_url, connection, letters):
     app = create_app(Settings(_env_file=None, database_url=database_url))
     async with app.router.lifespan_context(app):
         async with AsyncClient(

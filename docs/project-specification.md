@@ -1,5 +1,13 @@
 # Project specification
 
+### Desktop and email update — approved 30 October 2026
+
+- New UI implementation and acceptance target desktop/laptop widths 1280–1920px. Preserve existing mobile behavior, but do not add mobile-specific work in this milestone.
+- Restore SMTP registration confirmation, authenticated resend and public password recovery using Gmail app-password configuration in ignored local files. Verification remains optional for login, purchases and bookings. Single-use hashed tokens expire after 24 hours (confirmation) or one hour (reset); reset revokes all sessions and sends a change notice. Recovery responses must not disclose account existence.
+- Use one root development command for FastAPI and Vite. Preserve the three-tier architecture and PostgreSQL service.
+- Local login aliases and the user-selected shared local password stay in ignored account files. Preserve distinct profiles and all purchase/booking history.
+
+
 ### Presentation refinement — approved 28 October 2026
 
 - Use one visual system across public, purchase, client and staff pages: shared typography and spacing, 44–48px actions, mostly square control corners, restrained asymmetric panel corners and reduced-motion support. Preserve the two existing colour themes and RU/EN.
@@ -20,12 +28,12 @@ Detailed product agreements; see [README](../README.md) for implementation statu
 | Trainer | Own schedule, create/edit slots, approve/reject requests and mark attendance/no-show |
 | Administrator | Manage users, trainers, access/training offers, memberships, orders/payments and problematic requests; first-visit applications and pass redemption; discounts, rates, import/export, reports and analytics |
 
-There are three account roles: CLIENT, TRAINER and ADMIN; a guest is not another database role. Clients register themselves, administrators create trainers, and a separate command creates the first administrator. Retain basic CRUD/archive, search/filter/sort, secure access, audit logging, RU/EN and in-app notifications. Email sending, verification and recovery are deferred. Limit JSON/XML/CSV import/export to access offers, Word/Excel/PDF generation to one sales report, and SQL analytics to four tabular summaries: sales, attendance, access-offer popularity and trainer occupancy. No generic report builder, automatic exports or chart dashboard.
+There are three account roles: CLIENT, TRAINER and ADMIN; a guest is not another database role. Clients register themselves, administrators create trainers, and a separate command creates the first administrator. Retain basic CRUD/archive, search/filter/sort, secure access, audit logging, RU/EN and in-app notifications. Email sending, verification and recovery were restored on 30 October; see the rules above. Limit JSON/XML/CSV import/export to access offers, Word/Excel/PDF generation to one sales report, and SQL analytics to four tabular summaries: sales, attendance, access-offer popularity and trainer occupancy. No generic report builder, automatic exports or chart dashboard.
 
 ### Simple account and administrator rules — selected 11 October
 
-- Email is a unique login identifier; registration, purchases and bookings do not require email verification. Preserve Argon2id hashes, sessions, ownership/role checks and request protection. Do not fabricate `email_verified_at`. Disable mail calls and verification/recovery endpoints; remove related prompts/links from the ordinary UI. Existing token tables can remain unused; no destructive migration or replacement delivery system is needed.
-- No public password recovery in this release. A local operator command may reset a forgotten password and revoke sessions; no administrator password-reset UI or external delivery. Authenticated users retain profile editing.
+- Email is a unique login identifier; registration, purchases and bookings do not require email verification. Preserve Argon2id hashes, sessions, ownership/role checks and request protection. Do not fabricate `email_verified_at`. Use the existing token tables for SMTP confirmation and recovery as approved on 30 October; no destructive migration or replacement delivery system is needed.
+- Public SMTP password recovery is included as of 30 October. A local operator command can also reset a forgotten password and revoke sessions; there is no administrator password-reset UI. Authenticated users retain profile editing.
 - Use ordinary administrator tables/forms: create/edit/archive trainers and access/training offers, activate/deactivate clients/trainers, inspect orders/payments/access and process visits. Keep the existing simple discount/rate model with basic forms. No staff permission designer or administrative role reassignment.
 - Paid orders and issued access conditions are read-only; no manual free access, paid-membership cancellation, price rewriting, cash refunds or credit override screens. Existing historical cancelled records remain readable. Archiving offers does not invalidate paid purchases.
 - Deactivating a client or trainer releases their future pending/approved bookings and reserved training units in the same transaction; preserve past records and issued access. Trainer deactivation also cancels future slots. Reactivation does not restore cancelled bookings automatically.
@@ -85,7 +93,7 @@ The workflow is **buy a session → choose a slot → check membership, paid uni
 
 ### Coursework boundary — selected 11 October 2026
 
-The simplified P1–P5 decisions are settled under the user's explicit delegation; see the [schema plan](database/schema-proposal.md#candidate-business-rules). No further package-policy review is a prerequisite. Keep core database integrity, role checks and transaction tests; reduce optional features and workflows instead. Delivery/verification/recovery emails, packages, training expiry, refunds, manual entitlements, generic exports/reports, production deployment and diagram revisions are outside this release. Existing code and historical data need not be deleted to defer a feature.
+The simplified P1–P5 decisions are settled under the user's explicit delegation; see the [schema plan](database/schema-proposal.md#candidate-business-rules). No further package-policy review is a prerequisite. Keep core database integrity, role checks and transaction tests; reduce optional features and workflows instead. Packages, training expiry, refunds, manual entitlements, generic exports/reports, production deployment and diagram revisions are outside this release. Existing code and historical data need not be deleted to defer a feature.
 
 Use access-offer import/export with one documented schema in JSON/XML/CSV, validated before an atomic import; never import payments, users or raw SQL. One sales report for a selected date range shares the same dataset across DOCX/XLSX/PDF. SQL summaries cover successful sales in BYN, attended/no-show counts, purchased access-offer counts, and booked versus available trainer minutes. Ordinary tables and date filters suffice.
 
@@ -95,7 +103,7 @@ Commercial/account data goes through `frontend/src/api/`. HTTP mode now persists
 
 The profile permits first/last name, optional phone and preferred language; email and role are read-only. Private records are owned by the client. Account guards redirect guests safely and deny trainer/admin access to client data. Private query keys include the client ID; session changes cancel/remove private caches, and delayed responses must not restore a previous session. Profile changes persist within the current mock instance; saving its language changes the UI.
 
-Membership status uses `[starts_at, ends_at)` with cancellation taking precedence; refresh at time boundaries and visibility changes. The account includes active/upcoming/expired/cancelled examples, while newly registered clients start empty. Remove the old demo verification/recovery controls when implementing the deferred-email release; explicit session-expiry testing can remain. Legacy `?plan=` authentication links remain compatible but do not add cart items.
+Membership status uses `[starts_at, ends_at)` with cancellation taking precedence; refresh at time boundaries and visibility changes. The account includes active/upcoming/expired/cancelled examples, while newly registered clients start empty. Mock verification/recovery never sends email; explicit session-expiry testing can remain. Legacy `?plan=` authentication links remain compatible but do not add cart items.
 
 ## 4. Current UI and media
 
@@ -106,7 +114,7 @@ Use **NORTHSIDE Fitness Club** in both languages; the compact wordmark is NORTHS
 - **Video and motion:** retain video pause/resume, poster fallback on failure, offscreen/hidden-tab suspension and no video download under reduced motion. Keep stable image areas, accessible FAQ transitions, visible focus and reduced-motion support; no scroll interception or new animation library.
 - **Navigation/account:** four header links (About, Memberships, Trainers, Schedule), cart, theme/language controls and session actions. Preserve `/#club`, `/#contacts`, guest-visit and back-to-top focusable anchors, mobile menu, skip link and localized titles. The client account uses a denser six-section layout. Home coach cards are compact; `/trainers` contains biographies, education and schedule links.
 - **Palette:** default canvas `#1F2833`, ink `#0B0C10`, neutral text/surfaces `#D7DDDF`, headings `#F2F5F4`, primary `#66FCF1`, secondary `#45A29E`. Orange alternative: canvas/surfaces `#24201E`, light text/panels `#FFF4E8`, primary `#FF5A1F`, secondary `#FF7947`. Keep dark text on light panels and check actual contrast.
-- **Preferences/accessibility:** local Manrope, responsive layouts down to 320 CSS pixels, visible form labels/errors, keyboard controls and focus restoration. Persist `northside-theme` and `northside.language`, migrate legacy FORMA preferences and handle blocked storage. Apply theme before first paint. Demo behavior must be clear at the action, especially payment and first-visit submission.
+- **Preferences/accessibility:** local Manrope, desktop acceptance at 1280–1920 CSS pixels (existing mobile layouts are retained without new mobile work), visible form labels/errors, keyboard controls and focus restoration. Persist `northside-theme` and `northside.language`, migrate legacy FORMA preferences and handle blocked storage. Apply theme before first paint. Demo behavior must be clear at the action, especially payment and first-visit submission.
 
 Website media lives in `frontend/public/images/`, `videos/home/` and `fonts/`. Keep only referenced delivery media there, with real formats and lowercase English filenames. The cleanup authorized on 9 October supersedes earlier requests to retain obsolete photo copies. Preserve provenance and font licenses in [asset credits](frontend-assets.md); do not invent sources or commercial claims. Supplied facility-photo provenance remains unresolved. The video, fictional trainers, biographies and Minsk address (19 Nezavisimosti Avenue) are coursework presentation content; trainer portraits must never be assigned to real API identities. Visible repeated concept notices were removed by the user's later design decision; provenance remains documented.
 

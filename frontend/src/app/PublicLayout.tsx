@@ -113,7 +113,7 @@ export function PublicLayout() {
         </nav>}
       </header>
       <main id="main" ref={main} tabIndex={-1} className="flex-1 focus:outline-none"><Outlet /></main>
-      <ClubFooter links={links} compact={['/plans', '/training', '/cart'].includes(location.pathname) || /^\/(account|admin|trainer)(\/|$)/.test(location.pathname)} />
+      <ClubFooter links={links} compact={['/plans', '/training', '/cart', '/login', '/register', '/recover', '/verify-email', '/reset-password'].includes(location.pathname) || /^\/(account|admin|trainer)(\/|$)/.test(location.pathname)} />
     </div>
   )
 }

@@ -63,3 +63,26 @@ async def test_existing_staff_collision_is_not_adopted(connection):
         await connection.fetchval("SELECT password_hash FROM users WHERE email=$1", ADMIN_EMAIL)
         == "preserved"
     )
+
+
+async def test_local_email_overrides_preserve_existing_staff(connection):
+    credentials = {a["email"]: "Local-test-2026!" for a in account_templates()}
+    async with connection.transaction():
+        await prepare_staff(connection, credentials)
+    before = await connection.fetchval("SELECT count(*) FROM users")
+    overrides = {}
+    renamed_credentials = {}
+    for index, account in enumerate(account_templates()):
+        email = f"local+staff-{index}@example.com"
+        overrides[account["portrait_key"] or "ADMIN"] = email
+        renamed_credentials[email] = credentials[account["email"]]
+        await connection.execute(
+            "UPDATE users SET email=$1 WHERE email=$2", email, account["email"]
+        )
+    async with connection.transaction():
+        trainers = await prepare_staff(connection, renamed_credentials, overrides)
+    assert len(trainers) == 3
+    assert await connection.fetchval("SELECT count(*) FROM users") == before
+    for email in renamed_credentials:
+        digest = await connection.fetchval("SELECT password_hash FROM users WHERE email=$1", email)
+        assert hasher.verify(digest, renamed_credentials[email])

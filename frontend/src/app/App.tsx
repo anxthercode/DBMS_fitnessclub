@@ -8,6 +8,8 @@ import { PlansPage } from '@/features/memberships/PlansPage'
 import { TrainersPage } from '@/features/trainers/TrainersPage'
 import { ClientGuard } from '@/features/account/ClientGuard'
 const AuthPage = lazy(async () => ({ default: (await import('@/features/auth/AuthPage')).AuthPage }))
+const RecoveryPage = lazy(async () => ({ default: (await import('@/features/auth/RecoveryPage')).RecoveryPage }))
+const EmailTokenPage = lazy(async () => ({ default: (await import('@/features/auth/EmailActions')).EmailTokenPage }))
 const AccountLayout = lazy(async () => ({ default: (await import('@/features/account/AccountLayout')).AccountLayout }))
 const ProfilePage = lazy(async () => ({ default: (await import('@/features/account/ProfilePage')).ProfilePage }))
 const MembershipsPage = lazy(async () => ({ default: (await import('@/features/account/MembershipsPage')).MembershipsPage }))
@@ -51,6 +53,9 @@ export function App() {
           <Route path="trainers" element={<TrainersPage />} />
           <Route path="login" element={<AuthRoute mode="login" />} />
           <Route path="register" element={<AuthRoute mode="register" />} />
+          <Route path="recover" element={<Suspense fallback={<Loading />}><RecoveryPage /></Suspense>} />
+          <Route path="verify-email" element={<Suspense fallback={<Loading />}><EmailTokenPage key="verify" /></Suspense>} />
+          <Route path="reset-password" element={<Suspense fallback={<Loading />}><EmailTokenPage key="reset" reset /></Suspense>} />
           <Route path="account" element={<ClientGuard />}>
             <Route element={<Suspense fallback={<Loading />}><AccountLayout /></Suspense>}>
               <Route index element={<OverviewPage />} />
