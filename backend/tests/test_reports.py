@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from io import BytesIO
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
@@ -7,10 +7,37 @@ import pytest
 from docx import Document
 
 from app.memberships.products import MINSK
+from app.seed_reports import seed_reports
+from app.seed_trainers import seed_trainers
 from tests.test_auth_commerce import add, checkout, pay, register
 from tests.test_staff_training import login, staff, training_item
 
 pytestmark = pytest.mark.integration
+
+
+async def test_report_seed_populates_every_summary_without_duplicates(client, connection):
+    await seed_trainers(connection)
+    end = datetime.now(MINSK).date() - timedelta(days=1)
+    start = end - timedelta(days=6)
+    assert await seed_reports(connection, start, end) == dict(orders=28, bookings=21, slots=42)
+    assert await seed_reports(connection, start, end) == dict(orders=0, bookings=0, slots=0)
+    assert not await connection.fetchval("SELECT 1 FROM users WHERE email_verified_at IS NOT NULL")
+    await staff(connection)
+    await login(client, "admin@example.com")
+    params = {"start": start.isoformat(), "end": end.isoformat()}
+    response = await client.get("/api/v1/admin/reports", params=params)
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert data["order_count"] == 28
+    summaries = data["summaries"]
+    assert len(summaries["sales"]) == 7
+    assert sum(row["purchased_count"] for row in summaries["popularity"]) == 28
+    assert sum(row["attended"] + row["no_show"] for row in summaries["attendance"]) == 21
+    assert len(summaries["occupancy"]) == 3
+    assert all(
+        float(row["scheduled_minutes"]) == 840 and float(row["booked_minutes"]) == 420
+        for row in summaries["occupancy"]
+    )
 
 
 async def test_exchange_roundtrip_validation_and_atomicity(client, connection):

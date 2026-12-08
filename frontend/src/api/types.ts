@@ -11,7 +11,8 @@ export type AccessOfferPreview = {
   zones: 'gym' | 'pool' | 'both'
   price_byn: Money
 } & ({ format: 'membership'; months: 1 | 3 | 12 } | { format: 'single_visit'; months: null })
-export interface User { email_delivery?: 'sent' | 'failed'; id: Id; email: string; role: Role; first_name: string; last_name: string; phone: string | null; locale: Locale; is_active: boolean; email_verified_at: string | null }
+export interface User { id: Id; email: string; role: Role; first_name: string; last_name: string; phone: string | null; locale: Locale; is_active: boolean; email_verified_at: string | null }
+export interface VerificationRequired { status: 'verification_required'; email: string; email_delivery: 'sent' | 'failed' }
 export interface Trainer { portrait_key?: string | null; zones?: 'gym' | 'pool' | 'both'; user_id: Id; first_name: string; last_name: string; name_ru: string; name_en: string; experience_years: number; specialization_ru: string; specialization_en: string; bio_ru: string; bio_en: string; education_ru?: string; education_en?: string }
 export interface Plan { id: Id; code: string; name_ru: string; name_en: string; description_ru: string; description_en: string; duration_months: 1 | 3 | 12; price_byn: Money; is_active: boolean; is_featured?: boolean }
 export interface ClubContent {
@@ -36,7 +37,7 @@ export interface BookingDecision { status: Exclude<BookingStatus, 'pending'>; re
 export interface BookingEligibility { eligible: boolean; code: string | null; membership_id: Id | null }
 export interface ClubApi extends CommerceApi {
   accessOfferPreviews(): Promise<AccessOfferPreview[]>;
-  session(): Promise<User | null>; login(input: LoginInput): Promise<User>; register(input: RegisterInput): Promise<User>; logout(): Promise<void>; verifyDemoEmail(): Promise<User>;
+  session(): Promise<User | null>; login(input: LoginInput): Promise<User>; register(input: RegisterInput): Promise<User | VerificationRequired>; logout(): Promise<void>; verifyDemoEmail(): Promise<User>;
   profile(input: Pick<User, 'first_name' | 'last_name' | 'phone' | 'locale'>): Promise<User>;
   club(): Promise<ClubContent>; plans(): Promise<Plan[]>; trainers(): Promise<Trainer[]>; slots(): Promise<Slot[]>;
   memberships(): Promise<Membership[]>; bookings(): Promise<Booking[]>;

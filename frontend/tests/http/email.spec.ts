@@ -1,16 +1,8 @@
-import { createHash, randomUUID } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-async function letter(email: string, purpose: string) {
-  const filename = '../backend/.local/browser-mail/' + createHash('sha256').update(email).digest('hex') + '.json'
-  let result: { purpose: string; token: string } | undefined
-  await expect.poll(async () => {
-    try { result = JSON.parse(await readFile(filename, 'utf8')); return result?.purpose } catch { return '' }
-  }).toBe(purpose)
-  return result!
-}
+import { confirmEmail, fillLogin, letter } from './mail'
 
 test('email verification and password recovery use single-use links and revoke the old session', async ({ page }, testInfo) => {
   test.setTimeout(90_000)
@@ -24,12 +16,18 @@ test('email verification and password recovery use single-use links and revoke t
   await page.getByLabel('Пароль', { exact: true }).fill(password)
   await page.getByLabel('Повторите пароль', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Письмо отправлено')
+  await page.getByRole('link', { name: 'Вход', exact: true }).click()
+  await fillLogin(page, email, password)
+  await expect(page.getByRole('status')).toContainText('Чтобы войти, подтвердите адрес')
+  await page.screenshot({ path: testInfo.outputPath('verification-required.png'), fullPage: true })
+  expect((await page.context().cookies()).some(cookie => cookie.name === 'northside_session')).toBe(false)
+  await page.getByRole('button', { name: 'Отправить письмо повторно' }).click()
+  await expect(page.getByRole('status')).toContainText('Письмо отправлено')
+  await confirmEmail(page, email)
+  await page.getByRole('link', { name: 'Вход', exact: true }).click()
+  await fillLogin(page, email, password)
   await expect(page).toHaveURL(/\/account$/)
-  const verification = await letter(email, 'verify')
-  await page.goto('/verify-email#token=' + verification.token)
-  await expect(page).toHaveURL(/\/verify-email$/)
-  await page.getByRole('button', { name: 'Подтвердить email', exact: true }).click()
-  await expect(page.getByRole('status')).toContainText('Почта подтверждена')
   await page.goto('/account/profile')
   await expect(page.getByText('Почта подтверждена', { exact: true })).toBeVisible()
   await expect(page.locator('.email-notice')).toHaveCount(0)

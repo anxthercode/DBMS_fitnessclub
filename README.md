@@ -7,11 +7,11 @@ DBMS coursework: Russian/English website for clients, trainers and administrator
 
 - The frontend uses HTTP/PostgreSQL by default. Optional mock mode resets demo data on reload.
 - HTTP mode persists accounts, carts, mixed access/training orders, simulated payments, bookings, first visits and pass redemption. Admin/trainer workspaces, limited reports and offer exchange are implemented; final acceptance is still incomplete.
-- Registration and purchases do not require email confirmation. SMTP confirmation, resend and password recovery are implemented; password changes revoke previous sessions. Configure Gmail locally as described in [setup](backend/SETUP.md#gmail-confirmation-and-password-recovery). Passwords use Argon2id.
+- All three roles need to confirm their email before signing in. The registration and login screens show the confirmation status and offer a retry. SMTP also handles password recovery. See [mail setup](backend/SETUP.md#gmail-confirmation-and-password-recovery).
 - Training zones can be edited in place in the cart. Admin first-visit review shows phone-matched accounts and attendance history, with a manual eligibility decision. See [current verification and remaining work](docs/implementation-status.md).
 - Three trainer profiles with portraits, local staff logins and future availability are prepared in HTTP mode. The public schedule uses a week/day selector and times grouped by trainer; staff workspaces use section navigation. See ignored `backend/.local/staff-access.md` for local credentials.
 - PostgreSQL runs as the installed Windows service on port **5432**, with automatic startup. pgAdmin is optional; deployment is outside this milestone.
-- Desktop/laptop is the current UI target. All 11 HTTP browser scenarios and 43 backend tests pass; 43 live page/state views were checked at 1280–1920px. Actual Gmail delivery awaits a network that permits SMTP; current connections time out before authentication.
+- Desktop/laptop is the current UI target. See [verification history](docs/implementation-status.md) for the automated checks and live layout coverage.
 - Existing diagrams remain unchanged. Native 200% browser-zoom acceptance is still pending; see [frontend verification](docs/frontend-verification.md).
 
 <a id="3-functional-scope-and-agreed-rules"></a>
@@ -21,7 +21,7 @@ On 11 October the user delegated the remaining product choices and requested a s
 
 | Area | Selected minimum |
 | --- | --- |
-| Accounts | Email + password, optional confirmation and SMTP password recovery. Never mark an unverified address as verified; purchases remain independent of confirmation. |
+| Accounts | Email + password, mandatory confirmation before sign-in for every role, and SMTP password recovery. |
 | Access and payment | Keep existing memberships, single visits, cart, simulated payment, discounts and BYN/USD/EUR. No real charges or refunds. |
 | Personal training | Buy one 60-minute session for one zone, then book any trainer in that zone. Initial illustrative price: 30 BYN. No bundles, expiry or trainer price tiers; a covering membership is required. |
 | Booking | One client per slot; trainer approves/rejects and marks attendance/no-show. A request reserves the paid session; attendance/no-show uses it, rejection or permitted cancellation returns it. Client cancellation closes 12 hours before start. |
@@ -30,7 +30,7 @@ On 11 October the user delegated the remaining product choices and requested a s
 
 Details: [specification](docs/project-specification.md), [schema plan](docs/database/schema-proposal.md), [database details](docs/database/schema-design-details.md). No package-policy approval remains pending.
 <a id="6-database-design-and-preserved-diagrams"></a>
-The [diagram inventory](docs/project-specification.md#database-and-diagrams) lists preserved graphics and editable sources.
+The [diagram inventory](docs/project-specification.md#database-and-diagrams) lists preserved graphics, editable sources and the three new actor-specific Use Case views.
 
 ## Run locally — PowerShell
 
@@ -62,6 +62,8 @@ npm.cmd run dev
 ```
 
 The optional trainer seed uses discarded random passwords. On this laptop, run `python -m app.prepare_local` from the backend virtual environment to prepare staff logins and the next two weeks of slots. It preserves existing purchases, changed passwords and cancelled times; credentials stay in ignored `backend/.local/staff-access.md`. See [account setup](backend/SETUP.md).
+
+For the coursework demonstration, run `python -m app.seed_reports` from the backend virtual environment after preparing the trainers. It adds fictional sales and bookings for the seven completed Minsk days and prints the date range for the report. The catalogue already supplies the 12 tariffs for the JSON export.
 
 Open `http://127.0.0.1:5173`; API docs: `http://127.0.0.1:8000/docs`. To use the demo, set `VITE_API_MODE=mock` and restart Vite. Demo-only login: `client@northside.demo` / `Northside2026!`.
 

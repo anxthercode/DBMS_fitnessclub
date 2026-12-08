@@ -10,7 +10,7 @@ Read `README.md` first and the relevant rules in `docs/project-specification.md`
 - Share one asyncpg pool through the application lifespan. Bind SQL values; allowlist dynamic identifiers and sort directions.
 - Enforce PK/FK, UNIQUE, CHECK, NOT NULL and indexes. Use transactions for concurrent purchases, approvals, redemption and booking; prevent overlapping trainer slots and active client bookings across all memberships.
 - Enforce roles and ownership server-side, hash passwords securely (Argon2), and keep secrets in ignored environment files with safe examples. Preserve audit and financial history.
-- Implement the simplified coursework scope in the specification: three roles, cart, simulated payments, in-app notifications, discounts/currencies, RU/EN and limited exchange/reports/SQL analytics. As explicitly requested on 30 October, include SMTP confirmation and password recovery without gating purchases on verification; current UI work targets desktop only. No real charges or coursework report unless requested.
+- Implement the simplified coursework scope in the specification: three roles, cart, simulated payments, in-app notifications, discounts/currencies, RU/EN and limited exchange/reports/SQL analytics. Include SMTP confirmation and password recovery. As approved on 8 December, require confirmed email before login for all roles. Current UI work targets desktop only. No real charges or coursework report unless requested.
 
 ## Working agreement
 

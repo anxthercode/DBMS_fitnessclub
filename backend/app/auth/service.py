@@ -51,33 +51,52 @@ def set_cookie(response, request, token):
     )
 
 
-async def sign_in(request, response, data, register=False):
-    await throttle(request, "register" if register else "login", str(data.email))
+async def register(request, data):
+    await throttle(request, "register", str(data.email))
     pool = request.app.state.pool
-    if register:
-        password_hash = await asyncio.to_thread(hasher.hash, data.password)
-        try:
-            async with pool.acquire() as connection, connection.transaction():
-                user = await repo.create_user(connection, data, password_hash)
-                await repo.audit(connection, user["id"], "register")
-        except asyncpg.UniqueViolationError as exc:
-            raise DomainError("email_exists", 409) from exc
-    else:
-        user = await repo.by_email(pool, str(data.email))
-        try:
-            await asyncio.to_thread(
-                hasher.verify, user["password_hash"] if user else _dummy_hash, data.password
-            )
-        except VerificationError as exc:
-            raise DomainError("invalid_credentials", 401) from exc
-        if not user or not user["is_active"]:
-            raise DomainError("invalid_credentials", 401)
+    password_hash = await asyncio.to_thread(hasher.hash, data.password)
+    try:
+        async with pool.acquire() as connection, connection.transaction():
+            user = await repo.create_user(connection, data, password_hash)
+            await repo.audit(connection, user["id"], "register")
+    except asyncpg.UniqueViolationError as exc:
+        raise DomainError("email_exists", 409) from exc
+    delivery = "sent"
+    try:
+        await issue_email(request, user, "verify")
+    except DomainError as exc:
+        if exc.code != "mail_unavailable":
+            raise
+        delivery = "failed"
+    return {"status": "verification_required", "email": user["email"], "email_delivery": delivery}
+
+
+async def authenticate(request, data):
+    # Resend and login share a credential-attempt limit.
+    await throttle(request, "login", str(data.email))
+    user = await repo.by_email(request.app.state.pool, str(data.email))
+    try:
+        await asyncio.to_thread(
+            hasher.verify, user["password_hash"] if user else _dummy_hash, data.password
+        )
+    except VerificationError as exc:
+        raise DomainError("invalid_credentials", 401) from exc
+    if not user or not user["is_active"]:
+        raise DomainError("invalid_credentials", 401)
+    return user
+
+
+async def sign_in(request, response, data):
+    user = await authenticate(request, data)
+    pool = request.app.state.pool
     token = secrets.token_urlsafe(32)
     async with pool.acquire() as connection, connection.transaction():
         locked = await repo.lock_user(connection, user["id"])
         # A password reset racing with login invalidates the old credential check.
         if not locked["is_active"] or locked["password_hash"] != user["password_hash"]:
             raise DomainError("invalid_credentials", 401)
+        if locked["email_verified_at"] is None:
+            raise DomainError("email_unverified", 403)
         await repo.revoke_session(connection, digest(request.cookies.get(COOKIE, "")))
         await repo.new_session(
             connection, user["id"], digest(token), request.app.state.settings.session_hours
@@ -89,25 +108,24 @@ async def sign_in(request, response, data, register=False):
         await repo.audit(connection, user["id"], "login")
     set_cookie(response, request, token)
     response.delete_cookie("northside_guest", path="/")
-    result = repo.public_user(locked)
-    if register:
-        try:
-            await issue_email(request, locked, "verify")
-            result["email_delivery"] = "sent"
-        except DomainError as exc:
-            if exc.code != "mail_unavailable":
-                raise
-            # Account and session survive an SMTP outage; the client can resend.
-            result["email_delivery"] = "failed"
-    return result
+    return repo.public_user(locked)
 
 
-async def issue_email(request, user, purpose):
+async def resend_verification(request, data):
+    user = await authenticate(request, data)
+    await throttle(request, "verification", user["email"])
+    await issue_email(request, user, "verify", recheck_password=True)
+
+
+async def issue_email(request, user, purpose, *, recheck_password=False):
     token = secrets.token_urlsafe(32)
     async with request.app.state.pool.acquire() as connection, connection.transaction():
+        password_hash = user["password_hash"]
         user = await repo.lock_user(connection, user["id"])
+        if recheck_password and user["password_hash"] != password_hash:
+            raise DomainError("invalid_credentials", 401)
         if purpose == "verify" and user["email_verified_at"]:
-            return
+            raise DomainError("email_already_verified", 409)
         await repo.issue_token(connection, user["id"], digest(token), purpose)
     await mail.send(request.app.state.settings, user["email"], purpose, token, user["locale"])
 

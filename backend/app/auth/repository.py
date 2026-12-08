@@ -23,7 +23,8 @@ async def current_user(connection, digest):
     return await connection.fetchrow(
         """SELECT u.* FROM auth_sessions s JOIN users u ON u.id=s.user_id
            WHERE s.token_hash=$1 AND s.revoked_at IS NULL
-             AND s.expires_at>clock_timestamp() AND u.is_active""",
+             AND s.expires_at>clock_timestamp() AND u.is_active
+             AND s.created_at>=u.email_verified_at""",
         digest,
     )
 

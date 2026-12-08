@@ -3,6 +3,7 @@ import asyncio
 import pytest
 
 from app.auth import mail
+from app.auth.repository import new_session
 from app.auth.service import digest
 from app.core.config import Settings
 from app.core.errors import DomainError
@@ -12,12 +13,27 @@ pytestmark = pytest.mark.integration
 
 
 async def test_verification_resend_replay_and_token_purpose(client, connection, letters):
-    await register(client, letters)
+    user = await register(client, letters, verify=False)
+    credentials = {"email": user["email"], "password": PASSWORD}
+    assert "northside_session" not in client.cookies
+    assert (await client.get("/api/v1/auth/session")).status_code == 401
+    assert (await client.post("/api/v1/auth/login", json=credentials)).status_code == 403
+    assert (await client.get("/api/v1/orders")).status_code == 401
+    await new_session(
+        connection, await connection.fetchval("SELECT id FROM users"), digest("old"), 1
+    )
+    client.cookies.set("northside_session", "old")
+    assert (await client.get("/api/v1/auth/session")).status_code == 401
     old = letters[-1]["token"]
     assert await connection.fetchval("SELECT token_hash FROM email_verification_tokens") == digest(
         old
     )
-    assert (await client.post("/api/v1/auth/verification-email")).status_code == 204
+    wrong = {**credentials, "password": "wrong"}
+    assert (await client.post("/api/v1/auth/verification-email", json=wrong)).status_code == 401
+    assert letters[-1]["token"] == old
+    assert (
+        await client.post("/api/v1/auth/verification-email", json=credentials)
+    ).status_code == 204
     current = letters[-1]["token"]
     assert current != old
     assert (await client.post("/api/v1/auth/verify-email", json={"token": old})).status_code == 400
@@ -35,8 +51,13 @@ async def test_verification_resend_replay_and_token_purpose(client, connection, 
     )
     assert sorted(r.status_code for r in results) == [204, 400]
     count = len(letters)
-    assert (await client.post("/api/v1/auth/verification-email")).status_code == 204
+    assert (await client.get("/api/v1/auth/session")).status_code == 401
+    assert (
+        await client.post("/api/v1/auth/verification-email", json=credentials)
+    ).status_code == 409
     assert len(letters) == count
+    client.cookies.clear()
+    assert (await client.post("/api/v1/auth/login", json=credentials)).status_code == 200
     assert (await client.get("/api/v1/auth/session")).json()["email_verified_at"]
 
 
@@ -143,8 +164,11 @@ async def test_smtp_failure_preserves_signup_and_does_not_disclose_recovery(
         },
     )
     assert response.status_code == 201 and response.json()["email_delivery"] == "failed"
-    assert (await client.get("/api/v1/auth/session")).status_code == 200
-    assert (await client.post("/api/v1/auth/verification-email")).status_code == 503
+    assert (await client.get("/api/v1/auth/session")).status_code == 401
+    credentials = {"email": "outage@example.com", "password": PASSWORD}
+    assert (
+        await client.post("/api/v1/auth/verification-email", json=credentials)
+    ).status_code == 503
     for email in ("outage@example.com", "unknown@example.com"):
         assert (
             await client.post("/api/v1/auth/forgot-password", json={"email": email})

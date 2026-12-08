@@ -4,27 +4,34 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router'
 import { emailApi } from '@/api/http'
-import { ApiError } from '@/api/types'
+import { ApiError, type LoginInput, type VerificationRequired } from '@/api/types'
 import { isMock } from '@/api'
 import { Button } from '@/components/ui/button'
 import { PasswordInput } from './form-fields'
-import { useSession } from './session'
 
 export function EmailError({ error }: { error: Error | null }) {
   const { t } = useTranslation()
   return error ? <p role="alert">{t('error.' + (error instanceof ApiError ? error.code : 'unknown'), { defaultValue: t('error.unknown') })}</p> : null
 }
 
-export function EmailNotice() {
+export function VerificationNotice({ credentials, delivery, children }: {
+  credentials: LoginInput
+  delivery?: VerificationRequired['email_delivery']
+  children: React.ReactNode
+}) {
   const { t } = useTranslation()
-  const session = useSession()
-  const mutation = useMutation({ mutationFn: emailApi.resend })
-  if (isMock || !session.data || session.data.email_verified_at) return null
-  return <div className="email-notice"><p>{t('email.verifyNotice')}</p>
-    {session.data.email_delivery === 'failed' && !mutation.isSuccess && <p role="alert">{t('error.mail_unavailable')}</p>}
-    <Button variant="outline" disabled={mutation.isPending} onClick={() => mutation.mutate()}>{t('email.resend')}</Button>
-    {mutation.isSuccess && <p role="status">{t('email.sent')}</p>}<EmailError error={mutation.error} />
-  </div>
+  const mutation = useMutation({ mutationFn: () => emailApi.resend(credentials), gcTime: 0 })
+  return <section className="email-notice" aria-labelledby="verification-heading">
+    <h2 id="verification-heading" className="text-xl font-semibold">{t('email.verifyTitle')}</h2>
+    <p className="break-all text-sm">{credentials.email}</p>
+    <p role="status">{t(mutation.isSuccess || (delivery === 'sent' && !mutation.isError) ? 'email.sent' : 'email.verifyNotice')}</p>
+    {delivery === 'failed' && mutation.isIdle && <p role="alert">{t('error.mail_unavailable')}</p>}
+    <EmailError error={mutation.error} />
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="outline" disabled={mutation.isPending} onClick={() => mutation.mutate()}>{t(mutation.isPending ? 'auth.submitting' : 'email.resend')}</Button>
+      {children}
+    </div>
+  </section>
 }
 
 export function EmailTokenPage({ reset = false }: { reset?: boolean }) {
@@ -69,7 +76,7 @@ export function EmailTokenPage({ reset = false }: { reset?: boolean }) {
       <Button className="mt-5" disabled={!token || mutation.isPending || (reset && (!password.trim() || password !== confirmation))}>{t(reset ? 'email.resetAction' : 'email.verifyAction')}</Button>
       <EmailError error={mutation.error} />
     </form>}
-    {!mutation.isSuccess && <Link className="training-link" to={reset ? '/recover' : '/account/profile'}>{t(reset ? 'email.recoverAction' : 'email.resend')}</Link>}
-    <Link className="training-link" to={reset ? '/login' : '/account'}>{t(reset ? 'auth.login' : 'nav.account')}</Link>
+    {reset && !mutation.isSuccess && <Link className="training-link" to="/recover">{t('email.recoverAction')}</Link>}
+    <Link className="training-link" to="/login">{t('auth.login')}</Link>
   </AuthPanel>
 }

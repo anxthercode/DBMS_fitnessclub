@@ -13,13 +13,21 @@ def slot_dto(row):
 
 
 async def slots(conn, trainer_id=None, public=False):
-    rows = await conn.fetch(
-        SLOT_QUERY + " WHERE ($1::bigint IS NULL OR s.trainer_id=$1) "
-        "AND (NOT $2 OR (u.is_active AND s.starts_at>=clock_timestamp()-interval '1 day')) "
-        "ORDER BY s.starts_at,s.id",
-        trainer_id,
-        public,
-    )
+    if trainer_id is not None:
+        # Keep the trainer filter as a direct predicate so PostgreSQL can use
+        # (trainer_id, starts_at, id) without evaluating an optional OR branch.
+        rows = await conn.fetch(
+            SLOT_QUERY + " WHERE s.trainer_id=$1 ORDER BY s.starts_at,s.id",
+            trainer_id,
+        )
+    elif public:
+        rows = await conn.fetch(
+            SLOT_QUERY + " WHERE u.is_active "
+            "AND s.starts_at>=clock_timestamp()-interval '1 day' "
+            "ORDER BY s.starts_at,s.id"
+        )
+    else:
+        rows = await conn.fetch(SLOT_QUERY + " ORDER BY s.starts_at,s.id")
     return [slot_dto(row) for row in rows]
 
 

@@ -1,4 +1,3 @@
-import { EmailNotice } from '@/features/auth/EmailActions'
 import { Link, NavLink, Outlet, useOutletContext } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, CreditCard, UserRound, LayoutDashboard, CalendarDays, Bell } from 'lucide-react'
@@ -38,7 +37,7 @@ export function AccountLayout() {
           </nav>
           <Link to="/" className="mt-7 hidden min-h-10 items-center gap-2 text-sm text-muted-foreground hover:text-foreground lg:flex"><ArrowLeft className="size-4" />{t('dash.club')}</Link>
         </aside>
-        <div className="account-content min-w-0"><EmailNotice /><Outlet context={user} /></div>
+        <div className="account-content min-w-0"><Outlet context={user} /></div>
       </div>
     </div>
   )

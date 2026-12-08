@@ -1,9 +1,9 @@
 # Project specification
 
-### Desktop and email update — approved 30 October 2026
+### Desktop and email updates — approved 30 October and 8 December 2026
 
 - New UI implementation and acceptance target desktop/laptop widths 1280–1920px. Preserve existing mobile behavior, but do not add mobile-specific work in this milestone.
-- Restore SMTP registration confirmation, authenticated resend and public password recovery using Gmail app-password configuration in ignored local files. Verification remains optional for login, purchases and bookings. Single-use hashed tokens expire after 24 hours (confirmation) or one hour (reset); reset revokes all sessions and sends a change notice. Recovery responses must not disclose account existence.
+- Use SMTP registration confirmation, resend using valid credentials and public password recovery with Gmail app-password configuration in ignored local files. On 8 December the user required email confirmation before sign-in for all roles, including existing accounts. Registration preserves the account on delivery failure and shows status and retry in RU/EN. Single-use hashed tokens expire after 24 hours (confirmation) or one hour (reset); reset revokes all sessions and sends a change notice. Recovery responses must not disclose account existence.
 - Use one root development command for FastAPI and Vite. Preserve the three-tier architecture and PostgreSQL service.
 - Local login aliases and the user-selected shared local password stay in ignored account files. Preserve distinct profiles and all purchase/booking history.
 
@@ -32,7 +32,7 @@ There are three account roles: CLIENT, TRAINER and ADMIN; a guest is not another
 
 ### Simple account and administrator rules — selected 11 October
 
-- Email is a unique login identifier; registration, purchases and bookings do not require email verification. Preserve Argon2id hashes, sessions, ownership/role checks and request protection. Do not fabricate `email_verified_at`. Use the existing token tables for SMTP confirmation and recovery as approved on 30 October; no destructive migration or replacement delivery system is needed.
+- Email is a unique login identifier. Registration creates an unverified client without issuing a session. A correct password for an unverified account opens the confirmation prompt, which allows resending the email. After redeeming the link, the user signs in normally. Requests using sessions created before confirmation are rejected. Purchases and bookings require an eligible signed-in user. Preserve Argon2id hashes, session security, ownership/role checks and request protection. Only real token redemption sets `email_verified_at` in the application.
 - Public SMTP password recovery is included as of 30 October. A local operator command can also reset a forgotten password and revoke sessions; there is no administrator password-reset UI. Authenticated users retain profile editing.
 - Use ordinary administrator tables/forms: create/edit/archive trainers and access/training offers, activate/deactivate clients/trainers, inspect orders/payments/access and process visits. Keep the existing simple discount/rate model with basic forms. No staff permission designer or administrative role reassignment.
 - Paid orders and issued access conditions are read-only; no manual free access, paid-membership cancellation, price rewriting, cash refunds or credit override screens. Existing historical cancelled records remain readable. Archiving offers does not invalidate paid purchases.
@@ -85,7 +85,7 @@ The access workflow is **configure access → cart → immutable order → simul
 
 The workflow is **buy a session → choose a slot → check membership, paid unit and availability → pending request → trainer decision → in-app notification**. Authentication preserves the selected slot but does not submit automatically. An unpaid client is directed to buy a session before requesting a slot; no temporary slot holds.
 
-- An active signed-in client needs a non-cancelled membership covering the **entire session** and its zone, plus an unused paid unit for that zone. A future membership qualifies if it covers the session; single-visit passes never qualify. Email verification is not required.
+- An active signed-in client needs a non-cancelled membership covering the **entire session** and its zone, plus an unused paid unit for that zone. A future membership qualifies if it covers the session; single-visit passes never qualify.
 - Every personal-training slot has capacity one. Pending and approved requests each reserve that place. Approval preserves the reservation; rejection/cancellation releases it. Prevent duplicate occupied bookings, overlapping trainer slots and overlapping pending/approved client bookings across **all** memberships, zones and trainers. Half-open intervals permit adjacent sessions. Recheck eligibility, state and availability on creation and approval under database transactions. Separately protect training entitlements from being allocated to multiple concurrent requests beyond the purchased count; place release and training-credit restoration are distinct operations.
 - Display pending, approved, rejected, cancelled, attended and no-show outcomes. A pending/approved booking reserves one unit; attendance or approved-session no-show consumes it. Rejection, timely client cancellation and club cancellation release it. Terminal states cannot be overwritten. Clients cancel with a 1–500 character reason at or before exactly 12 hours before start; later self-cancellation is blocked. Trainer/admin club cancellation returns the unit without an exception/refund system.
 - An already-started session cannot be approved retrospectively. Overdue pending requests appear in the trainer/admin list for manual rejection and unit release; no automatic expiry job or 12-hour escalation queue. Trainers mark attendance/no-show only for approved sessions after their end. Unapproved requests never consume a unit for no-show.
@@ -122,7 +122,15 @@ Website media lives in `frontend/public/images/`, `videos/home/` and `fonts/`. K
 
 [Schema plan](database/schema-proposal.md) and [design details](database/schema-design-details.md) preserve the original 18-table baseline. Migrations through `0006_trainer_portraits` implement 30 application tables excluding Alembic, omit training packages and retain unused email-token tables. First-visit history uses existing records and introduces no extra table. Existing diagrams have not been updated. The historical PDF is not current.
 
-Existing diagrams remain unchanged at the user's request: [Use Case](diagrams/use-case-diagram.png) (no editable source), [booking algorithm](diagrams/fitness_club_algorithm.drawio), [Chen ER](diagrams/fitness_club_chen.drawio) and [detailed ER baseline](diagrams/er-diagram.drawio), each with its existing PNG. They are historical/conceptual views, not the implemented physical schema. Preserve recovery files and `diagrams/old/` too.
+Existing diagrams remain unchanged at the user's request: [Use Case](diagrams/use-case-diagram.png) (draw.io model embedded in PNG; no standalone source), [booking algorithm](diagrams/fitness_club_algorithm.drawio), [Chen ER](diagrams/fitness_club_chen.drawio) and [detailed ER baseline](diagrams/er-diagram.drawio), each with its existing PNG. They are historical/conceptual views, not the implemented physical schema. Preserve recovery files and `diagrams/old/` too.
+
+On 4 November 2026 the user requested three separate Use Case files, one per actor. These editable views were recovered from the original PNG's embedded draw.io model. They preserve all original use cases, actor associations and include/extend directions; they do not revise the historical model to match current implementation. The shared notification use case appears in both relevant views. Each PNG was exported with draw.io at 2× scale, includes its editable model and was visually checked.
+
+| Actor | Editable source | Image export |
+| --- | --- | --- |
+| Client | [draw.io](diagrams/use-case-by-actor/use-case-client.drawio) | [PNG](diagrams/use-case-by-actor/use-case-client.png) |
+| Trainer | [draw.io](diagrams/use-case-by-actor/use-case-trainer.drawio) | [PNG](diagrams/use-case-by-actor/use-case-trainer.png) |
+| Administrator | [draw.io](diagrams/use-case-by-actor/use-case-administrator.drawio) | [PNG](diagrams/use-case-by-actor/use-case-administrator.png) |
 
 ### Presentation refinement — approved 16 October 2026
 

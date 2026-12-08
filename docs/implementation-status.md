@@ -1,6 +1,12 @@
 # Implementation status
 
-## Current status — 30 October 2026
+## Current status — 8 December 2026
+
+- All three roles must verify their email before signing in. Registration and login show the confirmation prompt with delivery feedback and credential-checked resend in RU/EN. Existing unverified accounts follow the same flow. Sessions created before confirmation are rejected.
+- Local `northside` contains 28 additional fictional paid orders dated 1–7 December, 21 training bookings and 42 historical slots. The 1–8 December report totals 8,106.50 BYN and all four summaries have rows. The JSON export contains the same 12 tariffs as the reference catalogue. The optional `app.seed_reports` command skips dates and identities already loaded.
+- Verified 44 backend tests, 82 frontend unit tests, 11 HTTP browser workflows, Ruff, TypeScript and the production build. Verified that the browser downloads JSON, DOCX, XLSX and PDF. Compared Word/Excel totals with the populated database and visually checked both PDF pages. The configured SMTP host accepted a TCP connection. Email tests used intercepted messages and did not verify inbox delivery.
+
+## Desktop and email milestone — 30 October 2026
 
 - New UI work targets desktop/laptop only. Auth, recovery and confirmation share one panel, typography, spacing, 48px actions and compact footer. Removed duplicate staff section headings, aligned section typography and allowed long table values to wrap. Existing mobile rules remain, but new mobile acceptance is outside this milestone.
 - Registration sends optional confirmation; authenticated resend, public recovery, single-use confirmation/reset links and password-change notifications are active. Tokens are hashed, expire, reject replay/concurrent reuse, and password reset revokes all previous sessions. Unknown-account recovery returns the same response. SMTP failure preserves a newly created account.

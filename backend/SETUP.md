@@ -41,7 +41,7 @@ In pgAdmin, connect to localhost:5432 and inspect **Databases → northside → 
 
 ## Accounts and future availability
 
-Registration, login and purchases work without email verification. Confirmation/resend and password recovery use SMTP and the existing token tables. An SMTP outage does not roll back a new account; the user can request another confirmation later.
+Registration creates the account and attempts to send a confirmation link. All clients, trainers and administrators must confirm their email before signing in. Old sessions created before confirmation cannot authorize requests. An SMTP outage preserves the new account and allows another delivery attempt from the registration or login screen.
 
 On the local `northside` database, prepare one administrator, the three seeded trainers and the next two weeks of availability:
 
@@ -58,7 +58,11 @@ For another database, create an administrator explicitly and enter the password 
 .\.venv\Scripts\python.exe -m app.operator reset-password --email trainer@example.com
 ```
 
-Sign in through `/login`. Administrators are redirected to `/admin`; trainers to `/trainer`. Create further trainer accounts through the administrator's Trainers section. Trainers manage their availability, requests, attendance, profile and notifications. The public timetable displays future times grouped by day and trainer.
+Use staff addresses that can receive mail. For a fresh local setup, supply deliverable emails in the staff-identity overrides or create the administrator with an address you control. On first sign-in through `/login`, submit the password, request the confirmation email, open the link, then sign in again. Administrators are redirected to `/admin`; trainers to `/trainer`. Create further trainer accounts through the administrator's Trainers section. Trainers manage their availability, requests, attendance, profile and notifications. The public timetable displays future times grouped by day and trainer.
+
+## Coursework report data
+
+After preparing the three active coursework trainers, run `.\.venv\Scripts\python.exe -m app.seed_reports` from `backend/`. This adds four fictional paid orders per day, training attendance and spare trainer slots for the preceding seven complete Minsk days in local `northside`. Rerunning for the same dates adds no duplicates. In **Reports**, select the printed date range and download DOCX, XLSX or PDF. Use **Data exchange** to export the catalogue as JSON.
 
 ## Verification
 
@@ -81,7 +85,7 @@ SMTP_PASSWORD=
 Paste the generated app password after `SMTP_PASSWORD=`, without spaces. Never send it in chat or commit this file. The settings loader reads `.env`, then `.local/smtp.env`; process environment variables take precedence. Gmail also supports port 465 with `SMTP_SECURITY=ssl`; see [Google SMTP documentation](https://developers.google.com/workspace/gmail/imap/imap-smtp).
 
 3. Stop the root launcher with Ctrl+C, then run `npm.cmd run dev` again. Environment-file changes require a restart. `FRONTEND_URL` must match the browser origin; locally use `http://127.0.0.1:5173`. Local links only work on the computer running the site.
-4. Register or choose **Send confirmation** in the account. Open the received link and confirm explicitly. **Forgot password?** on `/login` sends a one-hour recovery link. Confirmation links last 24 hours. Both are single-use; requesting a replacement invalidates older links. Successful password recovery revokes all sessions and sends a change notification.
+4. Register or sign in with the correct password and choose **Resend verification email**. Open the received link, confirm explicitly and sign in. **Forgot password?** on `/login` sends a one-hour recovery link. Confirmation links last 24 hours. Both are single-use; requesting a replacement invalidates older links. Successful password recovery revokes all sessions and sends a change notification.
 
 Recovery always returns the same response for known and unknown addresses. Mail is sent after that response; delivery failure is logged without secrets. A successful SMTP response proves provider acceptance, not inbox delivery. Automated tests intercept mail and never use real Gmail credentials.
 

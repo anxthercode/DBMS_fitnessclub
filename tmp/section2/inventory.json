@@ -1,0 +1,1926 @@
+{
+  "ai_draft": {
+    "path": "D:\\Downloads\\Раздел_2_Проектирование_АИС_фитнес-клуба.docx",
+    "exists": true,
+    "sha256": "096427249d18e2dadda808c01b379d2e25962dfe1b294f6d507b0f65b6ec562e",
+    "paragraphs": 191,
+    "sections": [
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 20.0,
+        "left_margin": 30.0,
+        "right_margin": 14.99,
+        "header_distance": 12.49,
+        "footer_distance": 12.49
+      },
+      {
+        "page_width": 297.0,
+        "page_height": 210.01,
+        "top_margin": 20.0,
+        "bottom_margin": 20.0,
+        "left_margin": 30.0,
+        "right_margin": 14.99,
+        "header_distance": 12.49,
+        "footer_distance": 12.49
+      },
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 20.0,
+        "left_margin": 30.0,
+        "right_margin": 14.99,
+        "header_distance": 12.49,
+        "footer_distance": 12.49
+      },
+      {
+        "page_width": 297.0,
+        "page_height": 210.01,
+        "top_margin": 20.0,
+        "bottom_margin": 20.0,
+        "left_margin": 30.0,
+        "right_margin": 14.99,
+        "header_distance": 12.49,
+        "footer_distance": 12.49
+      },
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 20.0,
+        "left_margin": 30.0,
+        "right_margin": 14.99,
+        "header_distance": 12.49,
+        "footer_distance": 12.49
+      }
+    ],
+    "formats": [
+      {
+        "i": 0,
+        "text": "2 ПРОЕКТИРОВАНИЕ СТРУКТУРЫ АИС УПРАВЛЕНИЯ ФИТНЕС-КЛУБОМ",
+        "style": "Heading 1",
+        "alignment": "None",
+        "first_indent_mm": 12.505972222222223,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 1,
+        "text": "2.1 Проектирование базы данных",
+        "style": "Heading 2",
+        "alignment": "None",
+        "first_indent_mm": 12.505972222222223,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 2,
+        "text": "Проектирование базы данных определяет целостность хранимых сведений, их согласованность при одновременной работе клиентов, тренеров и администраторов, а также быстродействие системы. Разработка выполнена в три ",
+        "style": "Normal",
+        "alignment": "JUSTIFY (3)",
+        "first_indent_mm": 12.505972222222223,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          },
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          },
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          },
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          },
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 17,
+        "text": "Рисунок 2.1 – Концептуальная диаграмма сущностей и связей в нотации Питера Чена",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 21,
+        "text": "Таблица 2.1 – Состав таблиц базы данных по функциональным группам",
+        "style": "Normal",
+        "alignment": "LEFT (0)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 26,
+        "text": "Рисунок 2.2 – Логическая схема базы данных: учетные записи и справочники каталога",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 29,
+        "text": "Рисунок 2.3 – Логическая схема базы данных: корзина, заказы и платежи",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 32,
+        "text": "Рисунок 2.4 – Логическая схема базы данных: выданный доступ",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 35,
+        "text": "Рисунок 2.5 – Логическая схема базы данных: расписание, заявки, посещения и уведомления",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 38,
+        "text": "Таблица 2.2 – Спецификация основных таблиц, атрибутов, типов данных и ограничений",
+        "style": "Normal",
+        "alignment": "LEFT (0)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 62,
+        "text": "2.2 Проектирование приложения",
+        "style": "Heading 2",
+        "alignment": "None",
+        "first_indent_mm": 12.505972222222223,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 70,
+        "text": "Рисунок 2.6 – Архитектура программного комплекса",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 72,
+        "text": "Таблица 2.3 – Модули серверной части",
+        "style": "Normal",
+        "alignment": "LEFT (0)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 86,
+        "text": "Рисунок 2.7 – Диаграмма вариантов использования АИС управления фитнес-клубом",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 95,
+        "text": "Таблица 2.4 – Состояния заявки на тренировку",
+        "style": "Normal",
+        "alignment": "LEFT (0)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 107,
+        "text": "Рисунок 2.8 – Схема алгоритма обработки тренером заявки на тренировку",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      }
+    ]
+  },
+  "galkin": {
+    "path": "D:\\Bsuir\\3 курс\\курсовая СУБД\\Курсовая СУБД Галкин.docx",
+    "exists": true,
+    "sha256": "c4e90df9cba641f5269d64741c07b957e7cb227ae44bc26d7dfa92f56e4e7617",
+    "paragraphs": 599,
+    "sections": [
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 20.0,
+        "left_margin": 30.0,
+        "right_margin": 14.99,
+        "header_distance": 10.0,
+        "footer_distance": 10.0
+      },
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 20.0,
+        "left_margin": 30.0,
+        "right_margin": 14.99,
+        "header_distance": 10.0,
+        "footer_distance": 10.0
+      }
+    ],
+    "formats": [
+      {
+        "i": 169,
+        "text": "2 ПРОЕКТИРОВАНИЕ СТРУКТУРЫ АИС УПРАВЛЕНИЯ 00//ФИТНЕС-КЛУБОМ",
+        "style": "Heading 1",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 178,
+        "text": "2.1 Разработка структуры классов и архитектуры приложения",
+        "style": "Heading 2",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 180,
+        "text": "2.1.1 Выбор технологий и средств разработки. Функциональное ядро приложения реализовано на C++ (стандарт C++17). Для работы с файловой системой используется библиотека <filesystem>, обеспечивающая обход директо",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 188,
+        "text": "2.1.2 Общая архитектура приложения. Приложение FileSorter построено по трехуровневой схеме с разделением ответственности между интерфейсом и вычислительным ядром:",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 197,
+        "text": "2.1.3 UML-диаграмма классов приложения. Для наглядного представления структуры программного продукта и связей между его основными компонентами была построена UML-диаграмма классов, приведенная на рисунке 2.1.",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 201,
+        "text": "Рисунок 2.1 – UML-диаграмма классов приложения FileSorter",
+        "style": "Курсач",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 213,
+        "text": "2.1.4 Описание основных классов и их функций. Для реализации приложения FileSorter была спроектирована объектно-ориентированная структура, в которой каждый класс отвечает за ограниченную, четко определенную зад",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 234,
+        "text": "Таблица 2.1 – Соответствие категорий и расширений файлов",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 245,
+        "text": "2.1.5 Алгоритм работы сортировки и валидация путей. Алгоритм работы приложения FileSorter состоит из двух основных фаз: фазы валидации и проверок безопасности и фазы непосредственной сортировки и перемещения фа",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 289,
+        "text": "2.1.6 Многопоточность, прогресс и отмена операции. Для того чтобы не блокировать интерфейс при долгих операциях сортировки, они выполняются в фоновом потоке. Это позволяет интерфейсу оставаться отзывчивым, а по",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 301,
+        "text": "2.2 Разработка пользовательского интерфейса",
+        "style": "Heading 2",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 303,
+        "text": "2.2.1 Общие требования к интерфейсу. При проектировании интерфейса сформулированы следующие требования:",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 313,
+        "text": "2.2.2 Структура главного окна (Main.qml). Главное окно логически разделено на три области:",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 320,
+        "text": "2.2.3 Связь интерфейса с логикой через SortController. Связь QML-интерфейса с вычислительным ядром реализована через класс SortController (QObject), зарегистрированный как QML-элемент. UI не выполняет операций ",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 336,
+        "text": "2.2.4 Ввод пути и отображение статуса. Путь к папке вводится в TextField. При изменении текста выполняется присваивание sortController.folderPath, после чего контроллер автоматически вызывает validatePath().",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 343,
+        "text": "2.2.5 Выбор папки через FolderDialog и преобразование пути. Для снижения ошибок ручного ввода предусмотрена кнопка «Выбрать папку», открывающая FolderDialog. Путь, возвращаемый диалогом, преобразуется в строку ",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 345,
+        "text": "2.2.6 Выбор режима сортировки. Режим выбирается в ComboBox, модель которого содержит список строк для интерфейса. В качестве значения режима используется индекс (currentIndex), который напрямую присваивается so",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 347,
+        "text": "Таблица 2.2 – Режимы сортировки и применяемые правила",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 349,
+        "text": "2.2.7 Отображение прогресса и отмена операции. Операция сортировки выполняется в фоновом потоке std::thread, чтобы не блокировать GUI-поток. Перед стартом выполняется проверка корректности пути, подсчет total ч",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 354,
+        "text": "2.2.8 Уведомление о завершении. После завершения сортировки контроллер генерирует сигналы sortingFinished() или sortingCancelled(). В QML обрабатывается событие завершения: показывается краткое уведомление («Со",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": true
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 449,
+        "text": "[5] Рейес, М. Проектирование и создание программного обеспечения на C++: Учебное пособие. – М.: Диалектика, 2018. – 350 с.",
+        "style": "Курсач",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      }
+    ]
+  },
+  "rogal": {
+    "path": "C:\\Users\\Asus\\Downloads\\Telegram Desktop\\Записка_Рогаль_СУБД_актуальная_готовая_самая.docx",
+    "exists": true,
+    "sha256": "8b2d14e14326609e85451dba5dcbce040a7a4e4082ee839e05c1cb331ecbb4b1",
+    "paragraphs": 379,
+    "sections": [
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 20.0,
+        "left_margin": 30.0,
+        "right_margin": 14.99,
+        "header_distance": 10.0,
+        "footer_distance": 10.0
+      },
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 20.0,
+        "left_margin": 30.0,
+        "right_margin": 14.99,
+        "header_distance": 10.0,
+        "footer_distance": 10.0
+      }
+    ],
+    "formats": [
+      {
+        "i": 133,
+        "text": "2 ПРОЕКТИРОВАНИЕ СТРУКТУРЫ АИС УПРАВЛЕНИЯ ПРОЦЕССОМ МОНИТОРИНГА ЗДОРОВЬЯ ПАЦИЕНТОВ",
+        "style": "Normal",
+        "alignment": "None",
+        "first_indent_mm": -2.504722222222222,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 135,
+        "text": "2.1 Проектирование базы данных",
+        "style": "Normal",
+        "alignment": "None",
+        "first_indent_mm": 12.505972222222223,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 137,
+        "text": "Проектирование базы данных представляет собой ключевой этап разработки АИС, определяющий информационную целостность, масштабируемость и производительность всей медицинской экосистемы. Разработка структуры базы ",
+        "style": "Normal",
+        "alignment": "JUSTIFY (3)",
+        "first_indent_mm": 12.505972222222223,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 151,
+        "text": "Таблица 2.1 – Спецификация сущностей, атрибутов, типов данных и доменов базы данных",
+        "style": "Normal",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 159,
+        "text": "Рисунок 2.1 – Концептуальная диаграмма сущностей и связей базы данных в нотации Питера Чена",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 178,
+        "text": "Рисунок 2.2 – Логическая реляционная схема базы данных веб-сервиса поликлиники",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 180,
+        "text": "2.2 Проектирование приложения",
+        "style": "Normal",
+        "alignment": "None",
+        "first_indent_mm": 12.505972222222223,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 192,
+        "text": "Рисунок 2.3 – Диаграмма вариантов использования АИС управления процессом мониторинга здоровья пациентов",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 204,
+        "text": "Рисунок 2.4 – Диаграмма классов программного комплекса АИС управления процессом мониторинга здоровья пациентов",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 215,
+        "text": "Рисунок 2.5 – Схема алгоритма мониторинга здоровья и формирования экстренных оповещений",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 229,
+        "text": "Рисунок 2.6 – Диаграмма последовательности операций лабораторной верификации в нотации BCE",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          },
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": null
+          }
+        ]
+      }
+    ]
+  },
+  "coursework": {
+    "path": "C:\\Users\\Asus\\Downloads\\Telegram Desktop\\Курсовая_СУБД.docx",
+    "exists": true,
+    "sha256": "64f92df9d1efc8b68f9ee6aa4423f0dca36a8a906102c78f67bd658f1411d4c5",
+    "paragraphs": 1372,
+    "sections": [
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 27.01,
+        "left_margin": 30.0,
+        "right_margin": 15.01,
+        "header_distance": 12.51,
+        "footer_distance": 17.0
+      },
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 27.01,
+        "left_margin": 30.0,
+        "right_margin": 15.01,
+        "header_distance": 12.51,
+        "footer_distance": 17.0
+      },
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 27.01,
+        "left_margin": 30.0,
+        "right_margin": 15.01,
+        "header_distance": 12.51,
+        "footer_distance": 4.99
+      },
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 27.01,
+        "left_margin": 30.0,
+        "right_margin": 15.01,
+        "header_distance": 12.49,
+        "footer_distance": 4.99
+      }
+    ],
+    "formats": [
+      {
+        "i": 55,
+        "text": "Проектирование автоматизированной информационной системы пиццерии\t",
+        "style": "Normal",
+        "alignment": "None",
+        "first_indent_mm": -5.009444444444444,
+        "line_spacing": "1.4",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 83,
+        "text": "2 Проектирование автоматизированной информационной системы\t    пиццерии\t12",
+        "style": "toc 1",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": []
+      },
+      {
+        "i": 84,
+        "text": "2.1 Проектирование базы данных\t12",
+        "style": "toc 2",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": []
+      },
+      {
+        "i": 85,
+        "text": "2.2 Проектирование приложения\t19",
+        "style": "toc 2",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": []
+      },
+      {
+        "i": 176,
+        "text": "ПРОЕКТИРОВАНИЕ АВТОМАТИЗИРОВАННОЙ ИНФОРМАЦИОННОЙ СИСТЕМЫ ПИЦЦЕРИИ",
+        "style": "Heading 1",
+        "alignment": "LEFT (0)",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 178,
+        "text": "2.1 Проектирование базы данных",
+        "style": "Heading 2",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 180,
+        "text": "Проектирование базы данных [3] – это ключевой процесс, определяющий структуру и организацию данных, необходимых для эффективного хранения, доступа и манипуляции с информацией. Процесс включает в себя множество ",
+        "style": "СТП",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 213,
+        "text": "Рисунок 2.1 – ER-диаграмма в нотации Питера Чена",
+        "style": "No Spacing",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 225,
+        "text": "Рисунок 2.2 – Логическая схема базы данных",
+        "style": "No Spacing",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 228,
+        "text": "2.2 Проектирование приложения",
+        "style": "Heading 2",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          },
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 287,
+        "text": "Рисунок 2.3 – Диаграмма вариантов использования",
+        "style": "Normal",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 305,
+        "text": "Рисунок 2.4 – Схема алгоритма регистрации",
+        "style": "No Spacing",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 310,
+        "text": "Рисунок 2.5 – Схема алгоритма входа",
+        "style": "No Spacing",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 315,
+        "text": "Рисунок 2.6 – Схема алгоритма добавления товара в корзину",
+        "style": "No Spacing",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 320,
+        "text": "Рисунок 2.7 – Схема алгоритма оставления отзыва и оценки ",
+        "style": "No Spacing",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 663,
+        "text": "Разработка АИС для пиццерии является ключевым шагом в автоматизации операционных процессов и повышении общей эффективности работы предприятия. В рамках проекта создана реляционная база данных, реализованная с и",
+        "style": "Normal",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 672,
+        "text": "[4] Конолли, Т. Базы данных. Проектирование, реализация и сопровождение. Теория и практика / Т. Конолли, К. Бегг ; пер. с англ. – 3-е изд. – М. : Вильямс, 2003. – 1430 с. ",
+        "style": "No Spacing",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      }
+    ]
+  },
+  "explanatory": {
+    "path": "C:\\Users\\Asus\\Downloads\\Telegram Desktop\\Пояснительная записка.docx",
+    "exists": true,
+    "sha256": "475d24e4f5d37333abf3c9a641e2b4f2399be612c6c26fc09a797108a0bb4d55",
+    "paragraphs": 355,
+    "sections": [
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 27.01,
+        "left_margin": 30.0,
+        "right_margin": 15.01,
+        "header_distance": 12.7,
+        "footer_distance": 12.7
+      },
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 27.01,
+        "left_margin": 30.0,
+        "right_margin": 15.01,
+        "header_distance": 12.51,
+        "footer_distance": 4.99
+      },
+      {
+        "page_width": 210.01,
+        "page_height": 297.0,
+        "top_margin": 20.0,
+        "bottom_margin": 27.01,
+        "left_margin": 30.0,
+        "right_margin": 15.01,
+        "header_distance": 12.51,
+        "footer_distance": 5.01
+      }
+    ],
+    "formats": [
+      {
+        "i": 46,
+        "text": "2\tПРОЕКТИРОВАНИЕ АВТОМАТИЗИРОВАННОЙ ИНФОРМАЦИОННОЙ СИСТЕМЫ\t15",
+        "style": "toc 1",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": []
+      },
+      {
+        "i": 47,
+        "text": "2.1 Проектирование базы данных\t15",
+        "style": "toc 2",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": []
+      },
+      {
+        "i": 48,
+        "text": "2.2 Проектирование приложения\t21",
+        "style": "toc 2",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": []
+      },
+      {
+        "i": 145,
+        "text": "ПРОЕКТИРОВАНИЕ АВТОМАТИЗИРОВАННОЙ ИНФОРМАЦИОННОЙ СИСТЕМЫ",
+        "style": "Heading 1",
+        "alignment": "LEFT (0)",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 147,
+        "text": "2.1 Проектирование базы данных",
+        "style": "Heading 2",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 149,
+        "text": "Проектирование базы данных – это ключевой процесс, определяющий структуру и организацию данных, необходимых для эффективного хранения, доступа и манипуляции с информацией. Процесс включает в себя множество этап",
+        "style": "СТП",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 184,
+        "text": "Рисунок 2.1 – ER-диаграмма в нотации Питера Чена",
+        "style": "СТП",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          },
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 199,
+        "text": "Проектирование логической структуры реляционной базы данных интернет-магазина выполнено с соблюдением требований нормализации:",
+        "style": "СТП",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 201,
+        "text": "2 Вторая нормальная форма (2НФ): отношения приведены к 1НФ, и каждый неключевой атрибут функционально полно зависит от первичного ключа. В связующих таблицах с составными ключами исключена зависимость атрибутов",
+        "style": "СТП",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 209,
+        "text": "2.2 Проектирование приложения",
+        "style": "Heading 2",
+        "alignment": "LEFT (0)",
+        "first_indent_mm": null,
+        "line_spacing": "1.15",
+        "runs": [
+          {
+            "font": "Times New Roman",
+            "size": 14.0,
+            "bold": true
+          }
+        ]
+      },
+      {
+        "i": 249,
+        "text": "Рисунок 2.2 – Диаграмма вариантов использования для роли «Гость»",
+        "style": "СТП",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 256,
+        "text": "Рисунок 2.3 – Диаграмма вариантов использования для роли «Покупатель»",
+        "style": "СТП",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 265,
+        "text": "Рисунок 2.4 – Диаграмма вариантов использования для роли «Администратор»",
+        "style": "СТП",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 269,
+        "text": "Рисунок 2.5 – Диаграмма вариантов использования для службы доставки",
+        "style": "СТП",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "1.0",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 277,
+        "text": "2 Проверка авторизации: система проверяет наличие активной сессии пользователя. Если пользователь не авторизован («Нет»), ему предлагается блок «Регистрация / Вход». После успешной авторизации или при её наличи",
+        "style": "СТП",
+        "alignment": "None",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      },
+      {
+        "i": 284,
+        "text": "Рисунок 2.6 – Схема алгоритма работы системы и оформления заказа",
+        "style": "СТП",
+        "alignment": "CENTER (1)",
+        "first_indent_mm": null,
+        "line_spacing": "None",
+        "runs": [
+          {
+            "font": null,
+            "size": null,
+            "bold": null
+          }
+        ]
+      }
+    ]
+  }
+}

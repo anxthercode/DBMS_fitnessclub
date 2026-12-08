@@ -17,7 +17,7 @@
 
 **30 application tables**, excluding `alembic_version`. Passwords use Argon2id; session/token values are hashed. Guest carts use hashed cookies, merge at sign-in and preserve idempotency. Access orders snapshot money/zones/dates, retain failed attempts and issue access once after payment. Client locks protect common-zone membership overlap. Existing constraints and history-protection triggers remain.
 
-As approved on 30 October, SMTP confirmation and recovery use the existing token tables. Store only token hashes, serialize issuance/redemption with the user lock, expire verification after 24 hours and recovery after one hour, invalidate replaced tokens and revoke all sessions on reset. Purchase/booking verification gates remain disabled. Keep `email_verified_at` truthful. Preserve password hashing, ownership, roles and CSRF protection; the local password-reset command remains available.
+SMTP confirmation and recovery use the existing token tables. Store only token hashes, serialize issuance/redemption with the user lock, expire verification after 24 hours and recovery after one hour, invalidate replaced tokens and revoke all sessions on reset. Since 8 December, sign-in for all roles requires `email_verified_at`, and the session lookup rejects sessions created before confirmation. Resending is available using valid credentials without creating a session. Preserve password hashing, ownership, roles and CSRF protection; the local password-reset command remains available.
 
 ## Implemented additions
 

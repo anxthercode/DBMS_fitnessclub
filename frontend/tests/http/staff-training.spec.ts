@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
+import { confirmEmail, fillLogin } from './mail'
 
 const password = 'Browser-test-2026!'
 async function login(page: Page, email: string) {
@@ -40,6 +41,11 @@ test('admin, trainer and client complete a paid training workflow and export rep
   await form.getByRole('button', { name: 'Сохранить', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Изменения сохранены')
   await logout(page)
+  await page.goto('/login')
+  await fillLogin(page, coachEmail, password)
+  await page.getByRole('button', { name: 'Отправить письмо повторно' }).click()
+  await expect(page.getByRole('status')).toContainText('Письмо отправлено')
+  await confirmEmail(page, coachEmail)
   await login(page, coachEmail)
   await expect(page).toHaveURL(/\/trainer$/)
   await page.getByRole('link', { name: 'Профиль', exact: true }).click()
@@ -66,7 +72,9 @@ test('admin, trainer and client complete a paid training workflow and export rep
   await page.getByLabel('Пароль', { exact: true }).fill(password)
   await page.getByLabel('Повторите пароль').fill(password)
   await page.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
-  await expect(page).toHaveURL(/\/account$/)
+  await expect(page.getByRole('status')).toContainText('Письмо отправлено')
+  await confirmEmail(page, clientEmail)
+  await login(page, clientEmail)
   await page.goto('/plans?format=membership&zones=gym&months=1')
   await page.getByRole('button', { name: 'Добавить в корзину' }).click()
   await expect(page).toHaveURL(/\/cart$/)

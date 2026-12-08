@@ -60,6 +60,12 @@ class Register(EmailInput, Profile):
         return value
 
 
+class VerificationRequired(BaseModel):
+    status: Literal["verification_required"]
+    email: str
+    email_delivery: Literal["sent", "failed"]
+
+
 class Token(Input):
     token: str = Field(min_length=32, max_length=128)
 

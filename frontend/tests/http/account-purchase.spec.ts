@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
+import { confirmEmail, fillLogin } from './mail'
 
-test('registration without email verification, purchase, reload and login use PostgreSQL', async ({ page }) => {
+test('registration, email verification, guest cart purchase and login use PostgreSQL', async ({ page }) => {
   const email = `browser-${randomUUID()}@example.com`
   const password = 'Browser-test-2026!'
   await page.goto('/plans')
@@ -13,6 +14,10 @@ test('registration without email verification, purchase, reload and login use Po
   await page.getByLabel('Пароль', { exact: true }).fill(password)
   await page.getByLabel('Повторите пароль').fill(password)
   await page.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Письмо отправлено')
+  await confirmEmail(page, email)
+  await page.goto('/login?redirect=/cart')
+  await fillLogin(page, email, password)
   await expect(page).toHaveURL(/\/cart$/)
   await page.getByRole('button', { name: 'Перейти к оплате' }).click()
   await page.getByRole('button', { name: /^Оплатить / }).click()

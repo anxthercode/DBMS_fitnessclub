@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { randomUUID } from 'node:crypto'
+import { confirmEmail, fillLogin } from './mail'
 
 const api = 'http://127.0.0.1:8001/api/v1'
 const password = 'Browser-test-2026!'
@@ -13,6 +14,10 @@ async function register(page: Page, email: string, redirect = '/account') {
   await page.getByLabel('Пароль', { exact: true }).fill(password)
   await page.getByLabel('Повторите пароль').fill(password)
   await page.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('Письмо отправлено')
+  await confirmEmail(page, email)
+  await page.goto('/login?redirect=' + redirect)
+  await fillLogin(page, email, password)
   await expect.poll(() => new URL(page.url()).pathname).toBe(redirect)
 }
 async function audit(page: Page) {

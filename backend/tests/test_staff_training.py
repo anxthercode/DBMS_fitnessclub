@@ -13,8 +13,8 @@ pytestmark = pytest.mark.integration
 
 async def staff(connection, email="admin@example.com", role="ADMIN", zones="both"):
     user_id = await connection.fetchval(
-        "INSERT INTO users(email,password_hash,first_name,last_name,role) "
-        "VALUES($1,$2,'Staff','Test',$3) RETURNING id",
+        "INSERT INTO users(email,password_hash,first_name,last_name,role,email_verified_at) "
+        "VALUES($1,$2,'Staff','Test',$3,clock_timestamp()) RETURNING id",
         email,
         hasher.hash(PASSWORD),
         role,
@@ -152,7 +152,7 @@ async def test_training_mixed_purchase_booking_and_return(client, connection, le
         await connection.fetchval(
             "SELECT email_verified_at FROM users WHERE id=$1", int(user["id"])
         )
-        is None
+            is not None
     )
     results = await asyncio.gather(*[book(client, training["id"]) for _ in range(2)])
     assert sorted(r.status_code for r in results) == [201, 409], [r.text for r in results]
@@ -247,6 +247,12 @@ async def test_staff_crud_archival_and_role_guards(client, connection, letters):
     assert (await client.put(f"/api/v1/admin/offers/{offer_id}", json=offer)).status_code == 200
     assert all(o["id"] != offer_id for o in (await client.get("/api/v1/access-offers")).json())
     assert (await client.get("/api/v1/admin/access")).status_code == 200
+    credentials = {"email": "coach@example.com", "password": PASSWORD}
+    sent = await client.post("/api/v1/auth/verification-email", json=credentials)
+    assert sent.status_code == 204
+    token = letters[-1]["token"]
+    verified = await client.post("/api/v1/auth/verify-email", json={"token": token})
+    assert verified.status_code == 204
     await login(client, "coach@example.com")
     assert (await client.get("/api/v1/admin/first-visits")).status_code == 403
     assert (await client.get("/api/v1/orders")).status_code == 403

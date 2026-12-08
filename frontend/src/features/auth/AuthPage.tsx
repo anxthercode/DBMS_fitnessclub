@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, Navigate, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { ArrowUpRight, CheckCircle2, LoaderCircle } from 'lucide-react'
+import { ArrowUpRight, LoaderCircle } from 'lucide-react'
 import { api, isMock, showTestControls } from '@/api'
 import { ApiError, type LoginInput, type RegisterInput } from '@/api/types'
 import { demoAccounts, demoPassword } from '@/api/mock/demo'
@@ -16,13 +16,16 @@ import { useSession } from './session'
 import { useTrainingCopy } from '@/features/training/copy'
 import { accountDestination } from './redirect'
 import { Field, PasswordInput } from './form-fields'
+import { VerificationNotice } from './EmailActions'
 import { loginSchema, registerSchema, type LoginValues, type RegisterValues } from './schemas'
 
 function useAuthMutation() {
   const client = useQueryClient()
   return useMutation({
     mutationFn: (values: LoginInput | RegisterInput) => 'first_name' in values ? api.register(values) : api.login(values),
+    gcTime: 0,
     onSuccess: async user => {
+      if ('status' in user) return
       await client.cancelQueries({ queryKey: ['session'] })
       await client.cancelQueries({ queryKey: ['account'] })
       client.removeQueries({ queryKey: ['account'] })
@@ -42,6 +45,11 @@ function LoginForm() {
   const { t } = useTranslation()
   const mutation = useAuthMutation()
   const { register, handleSubmit, setValue, formState: { errors } } = useForm<LoginValues>({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } })
+  if (mutation.error instanceof ApiError && mutation.error.code === 'email_unverified' && mutation.variables) {
+    return <VerificationNotice credentials={mutation.variables}>
+      <Button type="button" onClick={() => { setValue('password', ''); mutation.reset() }}>{t('auth.login')}</Button>
+    </VerificationNotice>
+  }
   return (
     <form noValidate onSubmit={handleSubmit(values => mutation.mutate(values))}>
       <Field id="email" label={t('auth.email')} error={errors.email?.message}>
@@ -67,13 +75,19 @@ function LoginForm() {
   )
 }
 
-function RegisterForm() {
+function RegisterForm({ loginUrl }: { loginUrl: string }) {
   const { t, i18n } = useTranslation()
   const mutation = useAuthMutation()
   const { register, handleSubmit, formState: { errors } } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: { first_name: '', last_name: '', email: '', password: '', confirm_password: '' },
   })
+  if (mutation.data && 'status' in mutation.data && mutation.variables) {
+    const { email, email_delivery } = mutation.data
+    return <VerificationNotice credentials={{ email, password: mutation.variables.password }} delivery={email_delivery}>
+      <Button asChild><Link to={loginUrl}>{t('auth.login')}</Link></Button>
+    </VerificationNotice>
+  }
   return (
     <form noValidate onSubmit={handleSubmit(({ confirm_password: _confirmation, ...values }) => mutation.mutate({ ...values, locale: asLocale(i18n.language) }))}>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -137,16 +151,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
     <AuthPanel title={t('auth.' + mode)} description={t('auth.' + mode + 'Sub')}>
             {(params.get('expired') === '1' || queryClient.getQueryData(['session-expired']) === true) && <p role="status" className="mb-5">{copy.expired}</p>}
             {selectedId && <SelectedPlan id={selectedId} />}
-            {session.isPending ? <Loading /> : session.isError ? <QueryError retry={() => void session.refetch()} /> : session.data ? (
-              <div role="status" className="rounded-md border border-border bg-muted/50 p-6">
-                <CheckCircle2 className="mb-4 size-8 text-success" />
-                <h2 className="text-xl font-semibold">{t('auth.signedIn', { name: session.data.first_name })}</h2>
-                <p className="mt-3 break-all text-sm text-muted-foreground">{session.data.email}</p>
-                <p className="mt-4 text-sm leading-6 text-muted-foreground">{t('auth.successNote')}</p>
-                <Button asChild className="mt-6"><Link to="/">{t('common.back')}<ArrowUpRight /></Link></Button>
-              </div>
-            ) : <>
-              {isRegister ? <RegisterForm /> : <LoginForm />}
+            {session.isPending ? <Loading /> : session.isError ? <QueryError retry={() => void session.refetch()} /> : <>
+              {isRegister ? <RegisterForm loginUrl={'/login' + suffix} /> : <LoginForm />}
               <p className="mt-6 text-center text-sm leading-7 text-muted-foreground">{t(isRegister ? 'auth.haveAccount' : 'auth.noAccount')}{' '}
                 <Link to={(isRegister ? '/login' : '/register') + suffix} className="font-semibold text-foreground underline underline-offset-4">{t(isRegister ? 'nav.login' : 'auth.create')}</Link>
               </p>

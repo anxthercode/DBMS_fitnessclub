@@ -4,7 +4,7 @@
 
 ## Implemented and planned
 
-Migrations through `0006_trainer_portraits` implement **30 application tables**, excluding `alembic_version`. Email delivery/verification/recovery was restored on 30 October using existing token tables; SMTP configuration is required for delivery. Verification does not gate purchases/bookings. No schema migration is needed for this update.
+Migrations through `0006_trainer_portraits` implement **30 application tables**, excluding `alembic_version`. Email delivery, confirmation and recovery use the existing token tables and require SMTP configuration. Since 8 December, all roles must verify their address before sign-in. The application rejects sessions created before the account was verified. No schema migration is needed for this change.
 
 The seven additions to the original implemented 23-table slice are `trainer_profiles`, `training_offers`, `training_credits`, `training_slots`, `bookings`, `guest_visit_requests` and `guest_visit_zones`. No `training_packages` table is used. The original 18-table baseline below is historical.
 
@@ -28,9 +28,9 @@ The heading anchor is retained for existing links; these policies are now select
 - Deactivating a client/trainer releases future bookings and reserved units transactionally; trainer deactivation cancels future slots. Preserve history.
 - A paid single-visit pass can be redeemed once by an administrator on its valid Minsk date. Purchase does not redeem it.
 - First visit: name/phone, manual administrator eligibility check, date/zones, confirmation and one-time use. One pending/confirmed request per normalized phone; used claims block another free visit, rejected/cancelled requests allow reapplication. No identity resolution or automatic phone messaging.
-- Notifications stay in the site. Email is not an authorization condition; addresses remain unverified. Password hashes, sessions and server-side role/ownership checks remain mandatory.
+- Club activity notifications stay in the site. Use SMTP for mandatory email confirmation and password recovery. Password hashes, sessions and server-side role/ownership checks remain mandatory.
 
-## Delivery order
+## Original delivery order — 11 October
 
 1. Disable email-dependent actions and prompts, preserving auth security and data.
 2. Administrator tools, first-visit storage and paid-pass redemption.

@@ -9,20 +9,24 @@ from app.prepare_local import account_templates, prepare_slots, prepare_staff
 pytestmark = pytest.mark.integration
 
 
-async def test_staff_login_slots_and_rerun_preserve_password_and_cancellations(connection, client):
+async def test_staff_login_slots_and_rerun_preserve_password_and_cancellations(
+    connection, client, letters
+):
     credentials = {a["email"]: "Local-test-2026!" for a in account_templates()}
     async with connection.transaction():
         trainers = await prepare_staff(connection, credentials)
         count = await prepare_slots(connection, trainers)
     assert count > 0
     for account in account_templates():
-        response = await client.post(
-            "/api/v1/auth/login",
-            json={
-                "email": account["email"],
-                "password": credentials[account["email"]],
-            },
-        )
+        login = {"email": account["email"], "password": credentials[account["email"]]}
+        initial = await client.post("/api/v1/auth/login", json=login)
+        assert initial.status_code == 403 and initial.json()["code"] == "email_unverified"
+        assert (await client.post("/api/v1/auth/verification-email", json=login)).status_code == 204
+        token = letters[-1]["token"]
+        assert (
+            await client.post("/api/v1/auth/verify-email", json={"token": token})
+        ).status_code == 204
+        response = await client.post("/api/v1/auth/login", json=login)
         assert response.status_code == 200
         assert response.json()["role"] == account["role"]
         await client.post("/api/v1/auth/logout")

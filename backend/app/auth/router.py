@@ -11,9 +11,9 @@ async def session(request: Request):
     return repo.public_user(await service.user_for(request))
 
 
-@router.post("/register", status_code=201)
-async def register(data: schemas.Register, request: Request, response: Response):
-    return await service.sign_in(request, response, data, register=True)
+@router.post("/register", status_code=201, response_model=schemas.VerificationRequired)
+async def register(data: schemas.Register, request: Request):
+    return await service.register(request, data)
 
 
 @router.post("/login")
@@ -31,11 +31,8 @@ async def logout(request: Request, response: Response):
 
 
 @router.post("/verification-email", status_code=204)
-async def resend(request: Request):
-    user = await service.user_for(request)
-    await service.throttle(request, "verification", user["email"])
-    if not user["email_verified_at"]:
-        await service.issue_email(request, user, "verify")
+async def resend(data: schemas.Login, request: Request):
+    await service.resend_verification(request, data)
 
 
 @router.post("/verify-email", status_code=204)

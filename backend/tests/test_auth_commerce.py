@@ -24,6 +24,15 @@ async def register(client, letters, email="client@example.com", verify=True):
     )
     assert response.status_code == 201, response.text
     assert letters[-1]["purpose"] == "verify"
+    assert response.json()["status"] == "verification_required"
+    if not verify:
+        return response.json()
+    assert (
+        await client.post("/api/v1/auth/verify-email", json={"token": letters[-1]["token"]})
+    ).status_code == 204
+    assert (
+        await client.post("/api/v1/auth/login", json={"email": email, "password": PASSWORD})
+    ).status_code == 200
     return (await client.get("/api/v1/auth/session")).json()
 
 
@@ -91,11 +100,11 @@ async def test_password_hash_session_logout_and_signup_role_guard(client, connec
         },
     )
     assert response.status_code == 422
-    await register(client, letters, "Mixed.Case@EXAMPLE.COM", verify=False)
+    await register(client, letters, "Mixed.Case@EXAMPLE.COM")
     row = await connection.fetchrow("SELECT * FROM users")
     assert row["email"] == "mixed.case@example.com"
     assert row["password_hash"].startswith("$argon2id$") and PASSWORD not in row["password_hash"]
-    assert row["role"] == "CLIENT" and row["email_verified_at"] is None
+    assert row["role"] == "CLIENT" and row["email_verified_at"] is not None
     token = client.cookies["northside_session"]
     stored = await connection.fetchval("SELECT token_hash FROM auth_sessions")
     assert len(stored) == 32 and stored != token.encode()
@@ -126,12 +135,12 @@ async def test_email_is_unverified_until_token_is_redeemed(client, connection, l
     assert await connection.fetchval("SELECT email_verified_at FROM users") is not None
 
 
-async def test_csrf_unverified_checkout_and_ownership(client, letters):
+async def test_csrf_and_checkout_ownership(client, letters):
     response = await client.post("/api/v1/auth/logout", headers={"Origin": "https://evil.example"})
     assert response.status_code == 403
     response = await client.post("/api/v1/auth/logout", headers={"X-Northside-Request": ""})
     assert response.status_code == 403
-    await register(client, letters, verify=False)
+    await register(client, letters)
     await add(client)
     order, _ = await checkout(client)
     await client.post("/api/v1/auth/logout")

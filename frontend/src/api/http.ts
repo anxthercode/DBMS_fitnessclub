@@ -1,4 +1,4 @@
-import { ApiError, type ClubApi } from './types'
+import { ApiError, type ClubApi, type LoginInput } from './types'
 const baseUrl = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '')
 export async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   let response: Response
@@ -43,7 +43,7 @@ export const httpApi: ClubApi = {
 }
 
 export const emailApi = {
-  resend: () => request<void>('/auth/verification-email', 'POST'),
+  resend: (body: LoginInput) => request<void>('/auth/verification-email', 'POST', body),
   verify: (token: string) => request<void>('/auth/verify-email', 'POST', { token }),
   forgot: (email: string) => request<void>('/auth/forgot-password', 'POST', { email }),
   reset: (token: string, password: string) => request<void>('/auth/reset-password', 'POST', { token, password }),

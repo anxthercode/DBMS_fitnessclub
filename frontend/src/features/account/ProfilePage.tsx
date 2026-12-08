@@ -1,4 +1,3 @@
-import { EmailNotice } from '@/features/auth/EmailActions'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useOutletContext } from 'react-router'
 import { useForm } from 'react-hook-form'
@@ -80,7 +79,6 @@ export function ProfileForm({ user, embedded = false }: { user: User; embedded?:
           <p className="mt-3 text-xs leading-6 text-muted-foreground">{t('profile.emailNote')}</p>
         </div>
       </div>
-      {embedded && <EmailNotice />}
     </section>
   )
 }

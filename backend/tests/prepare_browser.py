@@ -30,9 +30,10 @@ async def prepare():
         await seed_commerce(conn)
         await seed_trainers(conn)
         await conn.execute(
-            """INSERT INTO users(email,password_hash,first_name,last_name,role)
-               VALUES('browser-admin@example.com',$1,'Browser','Admin','ADMIN')
-               ON CONFLICT(email) DO UPDATE SET password_hash=$1,is_active=true""",
+            """INSERT INTO users(email,password_hash,first_name,last_name,role,email_verified_at)
+               VALUES('browser-admin@example.com',$1,'Browser','Admin','ADMIN',clock_timestamp())
+               ON CONFLICT(email) DO UPDATE SET password_hash=$1,is_active=true,
+               email_verified_at=coalesce(users.email_verified_at,clock_timestamp())""",
             hasher.hash("Browser-test-2026!"),
         )
         await conn.execute("DELETE FROM auth_throttles")

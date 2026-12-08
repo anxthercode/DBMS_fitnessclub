@@ -1,0 +1,76 @@
+{
+  "final": "C:\\Users\\Asus\\Documents\\ChatGPT\\cursovayaDBMS\\output\\coursework-section-2\\Раздел_2_АИС_фитнес-клуба.docx",
+  "words": 3836,
+  "characters": 31392,
+  "tables": 5,
+  "figures": [
+    {
+      "key": "chen",
+      "path": "D:\\Bsuir\\3 курс\\курсовая СУБД\\fitness_club_chen.png",
+      "sha256": "91a6d159e1bd2392aeef84ac2bae851ce8e370bbf845ade2689f07d3a84a17dd",
+      "size": [
+        6621,
+        4371
+      ],
+      "width_mm": 362.0,
+      "height_mm": 239.0
+    },
+    {
+      "key": "er",
+      "path": "D:\\Bsuir\\3 курс\\курсовая СУБД\\er-diagram.png",
+      "sha256": "18a6988a7939019557aa5956551cb47f1a7c138236b090f88904067f640ff98f",
+      "size": [
+        8037,
+        6540
+      ],
+      "width_mm": 293.7,
+      "height_mm": 239.0
+    },
+    {
+      "key": "usecase_client",
+      "path": "D:\\Bsuir\\3 курс\\курсовая СУБД\\use-case-client.png",
+      "sha256": "10ff67192e4fbcf69d58569021e8a25a6cc3dcf021d69087a1228ad74ca0fadb",
+      "size": [
+        2128,
+        2286
+      ],
+      "width_mm": 165.0,
+      "height_mm": 177.3
+    },
+    {
+      "key": "usecase_trainer",
+      "path": "D:\\Bsuir\\3 курс\\курсовая СУБД\\use-case-trainer.png",
+      "sha256": "2ab7efea886b08ca8c719bd30863776dd76b389f3551505ed6fdc3e31e92bcc6",
+      "size": [
+        2128,
+        1786
+      ],
+      "width_mm": 165.0,
+      "height_mm": 138.5
+    },
+    {
+      "key": "usecase_administrator",
+      "path": "D:\\Bsuir\\3 курс\\курсовая СУБД\\use-case-administrator.png",
+      "sha256": "aac026f6e32fd84f669cf35264dbdf4e14e5891ef3239bb459d692ed9e18a901",
+      "size": [
+        2190,
+        2506
+      ],
+      "width_mm": 153.8,
+      "height_mm": 176.0
+    },
+    {
+      "key": "algorithm",
+      "path": "D:\\Bsuir\\3 курс\\курсовая СУБД\\fitness_club_algorithm.png",
+      "sha256": "b4883f53fa56efa7cd5b1205d891d2b9c9ec10044a5f9ad0b3036892b5df29c1",
+      "size": [
+        2706,
+        3666
+      ],
+      "width_mm": 165.0,
+      "height_mm": 223.6
+    }
+  ],
+  "footnotes": 7,
+  "forbidden_words": 0
+}

@@ -45,7 +45,7 @@ describe('mock authentication boundary', () => {
     expect(user).not.toHaveProperty('password')
     await api.logout()
     expect(await api.session()).toBeNull()
-    expect((await api.login({ email: ' NEW@NORTHSIDE.DEMO ', password: registration.password })).id).toBe(user.id)
+    expect(await api.login({ email: ' NEW@NORTHSIDE.DEMO ', password: registration.password })).toEqual(user)
   })
 
   it('rejects a duplicate email regardless of case', async () => {

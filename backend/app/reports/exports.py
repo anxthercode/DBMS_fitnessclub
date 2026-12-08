@@ -157,7 +157,7 @@ def pdf_export(data, locale):
     table_rows = [
         [Paragraph(escape(str(v)), small) for v in row] for row in [words["headers"], *rows, total]
     ]
-    table = Table(table_rows, colWidths=[55, 133, 47, 96, 96, 96], repeatRows=1, hAlign="LEFT")
+    table = Table(table_rows, colWidths=[55, 121, 59, 96, 96, 96], repeatRows=1, hAlign="LEFT")
     table.setStyle(
         TableStyle(
             [
